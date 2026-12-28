@@ -1,0 +1,13 @@
+\section*{Declarations and Provenance}
+\label{sec:declarations}
+\addcontentsline{toc}{section}{Declarations and Provenance}
+
+\noindent\textbf{Research direction.} James Kurz, an independent researcher, chose the problem, set the targets, directed the work and decided what is claimed.
+
+\noindent\textbf{Dependence on companion work.} All results build on the statements listed in Section~\ref{sec:inputs}, taken from the companion preprint~\STSP, version~5.0 (\url{https://doi.org/10.5281/zenodo.25704666}, concept DOI \url{https://doi.org/10.5281/zenodo.25651760}, \url{https://hexagonmath.org/2612.08276v5}). Neither~\STSP\ nor the present paper has been peer-reviewed by human referees. Both~\STSP\ (version~5.0) and all ten main statements of the present paper have been unconditionally formalized in Lean~4.37.0 over Mathlib~v4.37.0 using only the three standard axioms; the Lean package for the present paper imports and checks the Section~\ref{sec:inputs} statements directly from the pinned \texttt{StsV4} library of~\STSP.
+
+\noindent\textbf{AI use declaration.} The mathematical arguments, the Lean~4 formalization, the computations, and the text were produced by AI systems under the direction of the author. The prose proofs and manuscript were drafted by Claude Opus~5.6 (Anthropic), with adversarial mathematical reviews and release audits by Astra~6.3 (OpenAI) and separate instances of Claude. The Lean~4.37.0 formalization was produced collaboratively by Claude Opus~5.6 and Astra~6.3 and checked mechanically by the Lean~4 kernel, single-threaded \texttt{leanchecker}, \texttt{TdHostAxiomSweep.lean}, and \texttt{KernelComparator.lean}.
+
+\noindent\textbf{Verification and responsibility.} Mechanical verification in Lean~4 certifies the internal logical correctness of the formalized theorems from the definitions in \texttt{TdHostChallenge.lean} and the three standard axioms, but does not replace human peer review of the prose manuscript or of whether the formal definitions match mathematical intent (which a referee can inspect directly in the $325$-line Mathlib-only file \texttt{TdHostChallenge.lean}). No human expert has refereed this paper. The author takes responsibility for the content and welcomes corrections.
+
+\noindent\textbf{Data, code, and formalization.} The Lean~4.37.0 formalization, the one-command verification suite (\texttt{verify\_all.sh}), the numerical verification script, the C program for exact counts, and the table of counts described in Section~\ref{sec:checks} are archived at \url{https://github.com/jameskurz-personal/triangle-decompositions-nearly-complete-graphs} and in the Zenodo archive (concept DOI \url{https://doi.org/10.5281/zenodo.25703383}).

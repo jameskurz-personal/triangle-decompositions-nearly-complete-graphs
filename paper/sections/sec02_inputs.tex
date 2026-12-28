@@ -1,0 +1,101 @@
+% =============================================================================
+\section{Results Used from the Work on Steiner Triple Systems}
+\label{sec:inputs}
+% =============================================================================
+
+This section lists everything that we use from~\STSP. The numbers of theorems and equations refer to version~5.0. Apart from these statements the proofs below use only standard facts, and in the Lean~4 formalization all nine items are proved directly from the verified \texttt{StsV4} library of~\STSP\ in \texttt{TdHost/Inputs.lean}.
+
+\subsection{Partial systems}
+
+A \emph{packing} on a set $V$ is a set of pairwise edge-disjoint triangles on $V$, called blocks. A pair is \emph{covered} if it lies in a block. For $N=|V|$ put $B_N=N(N-1)/6$, and let $a_I(N)$ be the number of packings with $I$ blocks. Let
+\begin{equation}
+\begin{split}
+  f(Q)&=\frac{Q-\log(1+Q)}2-\frac{Q^2}{12},\\
+  \gpk(Q)&=\frac16\Bigl[\frac{Q^4}4+\frac{5Q^3}6-\frac{9Q^2}2+\frac{15Q}2+\frac{27}2\Bigl(\frac1{1+Q}-1\Bigr)-2\Bigl(\frac1{(1+Q)^3}-1\Bigr)\Bigr]\\
+  &\qquad+\log(1-Q^2).
+\end{split}
+\label{eq:f-g}
+\end{equation}
+
+\begin{theorem}[{\inp{Theorem~1.2(ii)}}]
+\label{inp:partial}
+Fix $\kappa_0\in(0,1)$. Uniformly over all integers $0\le I<B_N$ with $Q=I/B_N$ and $N(1-Q)\ge N^{\kappa_0}$,
+\begin{equation}
+  a_I(N)=\frac1{I!}\binom N3^{\!I}\Bigl(\frac{\Gamma(B_N+1)}{\Gamma(B_N-I+1)\,B_N^I}\Bigr)^{\!3}\exp\Bigl((N+1)f(Q)+\gpk(Q)+O\Bigl(\frac{\log N}N\Bigr)\Bigr).
+  \label{eq:inp-partial}
+\end{equation}
+\end{theorem}
+
+\begin{lemma}[{\inp{Lemmas~3.9 and~3.11}}]
+\label{inp:typical}
+Fix $\kappa_0\in(0,1)$. For large $N$ there is a packing with $I$ blocks on $[N]$ whenever $h=(N-1)(1-I/B_N)\ge N^{\kappa_0}$. Moreover, for every $K$ there is a constant $C$ such that, if in addition $1-I/B_N\le\frac12$, then outside probability $O(N^{-K})$ in the uniform law on these packings every point is in $h+\vartheta$ uncovered pairs with $|\vartheta|\le C\sqrt{h\log N}$.
+\end{lemma}
+
+\begin{lemma}[Flips, {\inp{Section~3.1 and Lemma~3.1}}]
+\label{inp:flip}
+Let $\calP$ be a packing and let $y\ne z$ be points. Let $\mathcal M_y$ be the matching of all pairs $uu'$ with $\{y,u,u'\}\in\calP$ and $z\notin\{u,u'\}$, and define $\mathcal M_z$ in the same way with $y$ and $z$ interchanged. The components of $\mathcal M_y\cup\mathcal M_z$ are alternating cycles, alternating paths and isolated points, and $w\ne y,z$ is an end of a path if and only if exactly one of $yw$, $zw$ is uncovered. Exchanging $y$ and $z$ in all blocks that belong to one path gives a packing with the same paths. It interchanges the status of $yw$ and $zw$ for the two ends $w$ of the path and changes the status of no other pair. The operation is an involution.
+\end{lemma}
+
+\begin{lemma}[{\inp{Lemma~3.3}}]
+\label{inp:norm}
+Let $X$ be a real symmetric $N\times N$ matrix such that $|X(S,T)|\le K_0\sqrt{|S||T|}$ for all $S,T\subseteq[N]$. Then $\|X\|\le CK_0\log(2N)$ with an absolute constant $C$.
+\end{lemma}
+
+\subsection{Permanents and pairings}
+
+For a real $k\times k$ matrix $X$ and $K\subseteq[k]$ let $\phi_K(X)=\per(X_{K,K})/|K|!$, and let $\phi=\phi_{[k]}$. Let $P=I-J/k$, and let $\calJ$ be the set of the $2^{2k-1}$ sign matrices $(\sigma_i\sigma'_j)_{ij}$ with $\sigma_i,\sigma'_j\in\{1,-1\}$.
+
+\begin{lemma}[{\inp{(5.7), (5.9) and the end of Step~3 in the proof of Lemma~5.3}}]
+\label{inp:permanent}
+Let $k$ be large.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item If $u=\|U\|_F\le k^{-5}$, then
+  \begin{equation}
+    \log\phi(J+U)=\frac1k\sum_{i,j}U_{ij}+\frac12\Bigl(\frac{\|PUP\|_F^2}{k-1}-\frac{\|U\|_F^2}k\Bigr)+O(k^3u^3).
+    \label{eq:local-perm}
+  \end{equation}
+  \item If $\|B\|_F=k$, then
+  \begin{equation}
+    |\phi(B)|\le\exp\Bigl(-\frac ck\min\bigl\{\dist_F(B,\calJ)^2,k^{-10}\bigr\}\Bigr),
+    \label{eq:gap-real}
+  \end{equation}
+  and $|\phi_K(B)|\le\ee^2$ for all $K$ with $|K|\ge k-2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Pairings with forbidden pairs, {\inp{Lemma~5.5 and (5.13)}}]
+\label{inp:pairing}
+Consider the uniform law on the perfect matchings (``pairings'') of a set of $K$ points, $K$ even. Forbid a list of individual pairs such that every point lies in at most $b_0$ of them. Optionally, suppose in addition that the points are grouped into bins of size at most $b_1$, that all pairs within a bin are individually forbidden and counted in $b_0$, and forbid any set of events of the form ``two given disjoint pairs that link the same two bins are both present''. Put $b_1=0$ if there are no such events. Suppose that $1+b_0+b_1^2=o(K)$ and that some pairing avoids everything that is forbidden. Then, conditionally on avoiding everything that is forbidden, every pair that is not individually forbidden is present with probability $\frac1K(1+O((1+b_0+b_1^2)/K))$.
+
+If only individual pairs are forbidden, their number is $s$ and $1+b_0=o(K)$, then a uniform pairing avoids all of them with probability $\exp(-\frac sK+O(\frac{s(1+b_0)}{K^2}))$.
+\end{lemma}
+
+\begin{lemma}[Independent matchings, {\inp{(5.14)}}]
+\label{inp:matchings}
+Let $|V|=N$, $k\to\infty$ and $k\le N^{1/100}$. Let $\mathsf W_1,\dots,\mathsf W_s$, $s\le k^2$, be subsets of $V$ of even sizes $n_a\ge N/(2k)$ such that every point is in at most $k$ of them, and let $n_{ab}=|\mathsf W_a\cap\mathsf W_b|$. Then independent uniform perfect matchings of these sets are pairwise edge-disjoint with probability $\exp(-\sum_{a<b}\binom{n_{ab}}2/(n_an_b)+O(k^5N^{-3/10}))$.
+\end{lemma}
+
+\subsection{Random graphs and switchings}
+
+\begin{lemma}[{\inp{Lemma~5.6}}]
+\label{inp:disjoint}
+Let $|V|=N$, $k\to\infty$ and $k\le N^{1/100}$. Let $V_\circ\subset V$ with $|V_\circ|=O(k^2)$, let $G,G'$ be graphs on $V$ with maximum degree $O(k)$, and let $\sigma$ be a uniform permutation of $V$ that fixes every point of $V_\circ$. Then
+\[
+  \Prob(\sigma G\cap G'=\emptyset)\le(1+o(1))\exp\Bigl(-\frac{2e(G)e(G')}{N^2}\Bigr).
+\]
+If $G$ has no edge inside $V_\circ$, equality holds up to a factor $1+o(1)$. The estimates are uniform in $G$ and $G'$.
+\end{lemma}
+
+Let $\calT_1,\dots,\calT_q$ be a bounded number of nonempty classes, where $\calT_i$ consists of all graphs on $V$ with a given degree list whose entries are $k+O(1)$. Let $F_*$ be a graph of maximum degree $O(k)$ on $V$, and let $\mathfrak X$ be the set of all tuples $(G_1,\dots,G_q)\in\calT_1\times\dots\times\calT_q$ of pairwise disjoint graphs that avoid $F_*$. A \emph{switching} of such a tuple takes two edges $a_1a_2$, $a_3a_4$ of the same $G_i$ whose four end points induce exactly these two edges in the union $G_1+\dots+G_q+F_*$, and replaces them by $a_1a_3$, $a_2a_4$.
+
+\begin{lemma}[{\inp{Proposition~5.8 and Corollary~5.9}}]
+\label{inp:moments}
+Let $k\to\infty$, $k\le N^{1/100}$. Let $\psi:\mathfrak X\to[0,\infty)$ be not identically zero, and suppose that
+\begin{equation}
+  |\psi(x')-\psi(x)|\le C\,\frac kN\,(\psi(x)+\psi(x'))
+  \label{eq:lipschitz}
+\end{equation}
+for every switching $x\to x'$. Then $\psi>0$ everywhere for large $N$, and if $\Exp$ is the mean for the uniform law on $\mathfrak X$, then $\Exp[(\psi/\Exp\psi)^s]=1+O(k^3/N)$ for $s=2,4,8$.
+\end{lemma}
+
+In~\inp{Section~5.6} the lemma is stated under the condition $k^3=o(N)$, which holds here. No condition on the degrees of $F_*$ except for the maximum is assumed.

@@ -1,0 +1,110 @@
+% =============================================================================
+\section{From Packings to Decompositions}
+\label{sec:reserve}
+% =============================================================================
+
+\subsection{Patterns}
+
+Let $F$ be a divisible graph on $[n]$ with maximum degree $\Delta\le k$, where $k\asymp n^\kappa$ and $0<\kappa<\frac1{100}$. All reserves are \emph{sequences} of distinct points, so that the points of a reserve are named. For a sequence $R$ of distinct points and an injection $t$ from the set of pairs of $R$ to $[n]\setminus R$, we call $\pi=(R,t)$ an \emph{$F$-pattern} if no edge of $F$ lies inside $R$ and the sets $F_r$ $(r\in R)$ and $\im t$ are pairwise disjoint. We write $t_{rs}$ for the image of the pair $rs$.
+
+Let $\pi=(R,t)$ be an $F$-pattern with $|R|=k$. Put $V_\pi=[n]\setminus R$ and, for $s\in R$ and $v\in V_\pi$,
+\begin{equation}
+  U_s=V_\pi\setminus\bigl(F_s\cup\{t_{ss'}:s'\in R\setminus\{s\}\}\bigr),\qquad K_v=\{s\in R:v\in U_s\},\qquad d_\pi(v)=|K_v| .
+  \label{eq:pattern-class}
+\end{equation}
+The sets $K_v$ define a palette class with the colours $R$ on $V_\pi$. Indeed, a point of $\im t$ misses two colours, a point of $\bigcup_sF_s$ misses one, and all others miss none, so at most $k\Delta+\binom k2=O(k^2)$ points are exceptional. The supports have the sizes
+\begin{equation}
+  |U_s|=n-2k+1-a_s\equiv n-1-a_s\equiv0\pmod2,
+  \label{eq:support-size}
+\end{equation}
+by~\eqref{eq:divisible}. They are different if the degrees $a_s$ are. Let $c(\pi)$ be the mean of the number of colourings over this class.
+
+\begin{proposition}
+\label{prop:reserve}
+Uniformly over all divisible $F$ on $[n]$ with $\Delta(F)\le k$, $k\asymp n^\kappa$, $0<\kappa<\frac1{100}$,
+\begin{equation}
+  \TD(K_n\setminus F)=\frac{1+o(1)}{(n)_k}\sum_\pi c(\pi)\,\bigl|\Omega(F[V_\pi],d_\pi)\bigr| ,
+  \label{eq:reserve}
+\end{equation}
+where the sum is over all $F$-patterns $\pi=(R,t)$ with $|R|=k$.
+\end{proposition}
+
+The proof is divided into five steps. It uses the idea of~\inp{Section~6} that two of three groups determine the third one. There the three groups are exchangeable. For irregular $F$ they are not, and we use a separate density for each pair of groups.
+
+\subsection{Proof of Proposition~\ref{prop:reserve}}
+
+\emph{Step 1: a reserve of $3k$ points.} Let $R=(R_1,R_2,R_3)$ be a sequence of $3k$ distinct points in three groups of $k$ points, $V'=[n]\setminus R$, $N'=n-3k$ and $F'=F[V']$. Let $\calD$ be a triangle decomposition of $K_n\setminus F$. For a uniformly random $R$ let $t_{rs}$ be the third point of the block through $rs$, if $rs\notin F$. We claim that this defines an $F$-pattern with probability $1-O(k^4/n)$, uniformly in $F$ and $\calD$. The failure probabilities are as follows.
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item A pair of $R$ is in $F$: $O(k^2\Delta/n)$. A block has three points in $R$: $O(k^3/n)$.
+  \item Two pairs of $R$ have the same third point: this is impossible for pairs with a common point, and for disjoint pairs it has probability $O(1/n)$. In total $O(k^4/n)$.
+  \item $F_r\cap F_s\ne\emptyset$ for some $r\ne s$: $O(k^2\Delta^2/n)$.
+  \item $t_{rs}\in F_{r''}$ for some $r''$: this is impossible for $r''\in\{r,s\}$, since $r\,t_{rs}$ is covered, and otherwise it has probability $O(\Delta/n)$. In total $O(k^3\Delta/n)$.
+\end{itemize}
+Now fix an $F$-pattern $\pi=(R,t)$ with $|R|=3k$. In a decomposition with this pattern the blocks through $r\in R$ that contain no other point of $R$ form a perfect matching $M_r$ of
+\[
+  U'_r=V'\setminus\bigl(F_r\cup\{t_{rs}:s\in R\setminus\{r\}\}\bigr).
+\]
+As in~\eqref{eq:support-size}, $|U'_r|=n-6k+1-a_r$ is even. Let $T_i=\bigcup_{r\in R_i}M_r$. It belongs to the palette class $\calT_i$ on $V'$ with the colours $R_i$ and the supports $U'_r$. Let $d^{(i)}$ be the degree list of $\calT_i$, let $c_i=c_i(\pi)>0$ be the mean number of colourings over $\calT_i$, and $f_i(T_i)=\col(T_i)/c_i$. Let $\calD_\pi$ be the set of all $(\calP,T_1,T_2,T_3)$ with $T_i\in\calT_i$, where $T_1,T_2,T_3$ and $F'$ are pairwise disjoint and $\calP$ is a triangle decomposition of $K_{V'}\setminus(F'+T_1+T_2+T_3)$. The graphs $T_i$ need not have colourings. The decompositions with pattern $\pi$ correspond bijectively to the elements of $\calD_\pi$ with a colouring of each $T_i$. Since the colours are named, there is no further factor. With $\Exp_\pi$ for the mean over the uniform law on $\calD_\pi$ this gives
+\begin{equation}
+  (n)_{3k}\,\TD(K_n\setminus F)=(1+O(k^4/n))\sum_\pi c_1c_2c_3\,|\calD_\pi|\;\Exp_\pi[f_1f_2f_3],
+  \label{eq:step1}
+\end{equation}
+where the summand is defined to be zero if $\calD_\pi=\emptyset$.
+
+\emph{Step 2: we have $\Exp_\pi[f_1f_2f_3]=1+o(1)$ uniformly over all patterns with $\calD_\pi\ne\emptyset$.} Let $\{i,i',l\}=\{1,2,3\}$. Let $\QQ_l$ be the uniform law on the pairs $(T_i,T_{i'})\in\calT_i\times\calT_{i'}$ of disjoint graphs that avoid $F'$, and let
+\[
+  W_l(T_i,T_{i'})=|\Omega(F'+T_i+T_{i'},d^{(l)})| .
+\]
+Given $\calP$, $T_i$ and $T_{i'}$, the graph $T_l$ is determined as the rest of the uncovered pairs. So $\sum W_l=|\calD_\pi|$, and under the uniform law on $\calD_\pi$ the pair $(T_i,T_{i'})$ has the density $g_l=W_l/\Exp_{\QQ_l}W_l$ with respect to $\QQ_l$. The list $d^{(l)}$ has the value $k$ outside $O(k^2)$ points, and $F'+T_i+T_{i'}$ has maximum degree $O(k)$. By Corollary~\ref{cor:switch-all} the function $W_l$ satisfies~\eqref{eq:lipschitz} for all switchings of the pair $(T_i,T_{i'})$, with $F_*=F'$. It is not identically zero because $\calD_\pi\neq\emptyset$. So Lemma~\ref{inp:moments} gives $\Exp_{\QQ_l}g_l^4=1+O(k^3/n)$. Since $1\le(\Exp_{\QQ_l}g_l^2)^2\le\Exp_{\QQ_l}g_l^4$, we have $g_l\to1$ in $L^2(\QQ_l)$. By Proposition~\ref{prop:tuples}, $f_i$ and $f_{i'}$ tend to $1$ in $\QQ_l$-probability, and $\Exp_{\QQ_l}[(f_if_{i'})^2]=1+o(1)$.
+
+Each $f_i$ tends to $1$ in probability under the uniform law on $\calD_\pi$, where we choose any $l\ne i$. As the $f_i$ are nonnegative, $\Exp_\pi[f_1f_2f_3]\ge1-o(1)$. For the upper bound write $f_1f_2f_3=\prod_l(f_if_{i'})^{1/2}$ and use Hölder's inequality twice:
+\begin{equation}
+\begin{split}
+  \Exp_\pi[f_1f_2f_3]&\le\prod_{l=1}^3\Bigl(\Exp_{\QQ_l}\bigl[g_l\,(f_if_{i'})^{3/2}\bigr]\Bigr)^{1/3},\\
+  \Exp_{\QQ_l}\bigl[g_l\,(f_if_{i'})^{3/2}\bigr]&\le\bigl(\Exp_{\QQ_l}g_l^4\bigr)^{1/4}\bigl(\Exp_{\QQ_l}[(f_if_{i'})^2]\bigr)^{3/4}=1+o(1).
+\end{split}
+\label{eq:holder-reserve}
+\end{equation}
+
+\emph{Step 3: averaging the third colouring.} We have
+\[
+  c_1c_2|\calD_\pi|\,\Exp_{\QQ_3}[g_3f_1f_2]=\sum_{(T_1,T_2)}\col(T_1)\col(T_2)\,W_3(T_1,T_2),
+\]
+where the sum is over all disjoint pairs that avoid $F'$. Here $\Exp_{\QQ_3}[g_3f_1f_2]=1+o(1)$. The upper bound is the Cauchy--Schwarz inequality, and the lower bound follows from convergence in probability. So Steps~1 and~2 give
+\begin{equation}
+  (n)_{3k}\,\TD(K_n\setminus F)=(1+o(1))\sum_\pi c_3(\pi)\sum_{(T_1,T_2)}\col(T_1)\col(T_2)\,W_3(T_1,T_2).
+  \label{eq:step3}
+\end{equation}
+If $\calD_\pi=\emptyset$, both sides have a zero summand.
+
+\emph{Step 4: putting the points of $R_1$ and $R_2$ back.} Let $R_{12}=(R_1,R_2)$, let $\pi_3=(R_3,t|_{R_3})$, which is an $F$-pattern with $k$ points, and let $V''=V_{\pi_3}=V'\cup R_{12}$, so $|V''|=n-k$. Let colourings $(M_r)_{r\in R_{12}}$ of $T_1$ and $T_2$ and a packing $\calP$ counted by $W_3(T_1,T_2)$ be given. Add to $\calP$ the blocks $\{r\}\cup e$ with $r\in R_{12}$, $e\in M_r$ and the blocks $\{r,r',t_{rr'}\}$ with $r,r'\in R_{12}$. This gives a packing $\calP''$ on $V''$ that avoids $F[V'']$. Its free pairs are those of the free leave $T_3$ of $\calP$ and the pairs $r\,t_{rs}$ with $r\in R_{12}$ and $s\in R_3$. So the free degrees are
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item $k$ at $r\in R_{12}$, and $(k-1)+1=k$ at $t_{rs}$ with $r\in R_{12}$, $s\in R_3$;
+  \item $k-2$ at $t_{ss'}$ with $s,s'\in R_3$, and $k-1$ at the points of $F_s$ with $s\in R_3$;
+  \item $k$ at all other points.
+\end{itemize}
+This is the list $d_{\pi_3}$, and $\calP''\in\Omega(F[V''],d_{\pi_3})$.
+
+Conversely, fix $\pi_3$ and a packing $\calP''\in\Omega(F[V''],d_{\pi_3})$ with free leave $A''$. Let $R_{12}$ be a uniformly random sequence of $2k$ distinct points of $V''$, and put $\calX_3=\bigcup_{s\in R_3}F_s\cup\im t|_{R_3}$, so $|\calX_3|=O(k^2)$. We claim that with probability $1-O(k^4/n)$ the following holds. The sequence $R_{12}$ avoids $\calX_3$. All pairs of $R_{12}$ are covered by blocks of $\calP''$ whose third points are distinct and outside $R_{12}\cup\calX_3$. The $4k$ sets $A''_r$ and $F_r$ $(r\in R_{12})$ are disjoint from each other, from $\calX_3$, from $R_{12}$, and from these third points. Indeed the degrees in $A''+F$ are $O(k)$, and the failures cost
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item $O(k|\calX_3|/n)$ for a sampled point in $\calX_3$;
+  \item $O(k^2|\calX_3|/n)$ for a third point of a sampled pair in $\calX_3$, since the pairs with a given third point form a matching;
+  \item $O(k\cdot k|\calX_3|/n)$ for a sampled point with a neighbour in $\calX_3$, by summing the degrees over $\calX_3$;
+  \item $O(k^4/n)$ for all other failures, as in Step~1 with $A''+F$ in place of $F$.
+\end{itemize}
+Since $R_{12}$ avoids $\calX_3$, no point of $R_{12}$ is adjacent in $F$ to a point of $R_3$. If the claimed properties hold, choose for every $r\in R_{12}$ a bijection from $A''_r$ to $R_3$. Here $|A''_r|=k$, because $r\notin\calX_3$. There are $(k!)^{2k}$ choices, each of them defines the points $t_{rs}$ and an $F$-pattern $\pi$ that extends $\pi_3$, and the construction above is reversed. So for each $\pi_3$
+\begin{equation}
+  \sum_{\pi\supset\pi_3}\sum_{(T_1,T_2)}\col(T_1)\col(T_2)\,W_3(T_1,T_2)=(1+O(k^4/n))\,(n-k)_{2k}\,(k!)^{2k}\,\bigl|\Omega(F[V''],d_{\pi_3})\bigr| ,
+  \label{eq:step4}
+\end{equation}
+where $\pi$ runs over the $F$-patterns with a reserve of the form $(R_1,R_2,R_3)$ that extend $\pi_3$.
+
+\emph{Step 5: we have $c(\pi_3)=(1+o(1))\,(k!)^{2k}\,c_3(\pi)$ for all $\pi\supset\pi_3$.} Both numbers are given by~\eqref{eq:palette}, for the colours $R_3$ on $V''$ and on $V'$. Passing from $V'$ to $V''$ has the following effects.
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item The support of each colour grows from $n-6k+1-a_s$ to $n-2k+1-a_s$, that is, by $4k$. So $\prod_s(L_s-1)!!$ is multiplied by $k$ factors, each of which is a product of $2k$ numbers $n-O(k)$. This is $n^{2k^2}(1+O(k^3/n))$.
+  \item The sum $D$ of the degrees grows by $4k^2$. So $(D-1)!!$ is multiplied by a product of $2k^2$ numbers $kn(1+O(k/n))$, which is $(kn)^{2k^2}(1+O(k^3/n))$.
+  \item The product of the factorials of the degrees gains the factor $(k!)^{2k}$ from the points of $R_{12}$, and the factor $k$ from each of the $2k^2$ points $t_{rs}$ with $r\in R_{12}$, $s\in R_3$, whose degree changes from $k-1$ to $k$. All other degrees remain the same.
+\end{itemize}
+So the quotient of the two means is $(1+o(1))\,(k!)^{2k}\,k^{2k^2}\,n^{2k^2}(kn)^{-2k^2}=(1+o(1))\,(k!)^{2k}$.
+
+Insert~\eqref{eq:step4} and Step~5 into~\eqref{eq:step3}, and divide by $(n)_{3k}=(n)_k(n-k)_{2k}$. The factors $(k!)^{2k}$ cancel, and we obtain~\eqref{eq:reserve}. \qed

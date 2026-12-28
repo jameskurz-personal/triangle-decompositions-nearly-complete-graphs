@@ -1,0 +1,155 @@
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+\subsection{The main theorem}
+
+A \emph{triangle decomposition} of a graph $G$ is a set of triangles in $G$, called \emph{blocks}, such that every edge of $G$ lies in exactly one of them. Let $\TD(G)$ be the number of triangle decompositions of the labelled graph $G$. The triangle decompositions of the complete graph $K_n$ are the Steiner triple systems of order $n$, and we write $S_n=\TD(K_n)$. They exist if and only if $n\equiv1,3\pmod6$, by Kirkman's theorem~\cite{Kirkman1847}.
+
+Let $F$ be a graph on $[n]=\{1,\dots,n\}$ with degrees $a_v$, maximum degree $\Delta=\Delta(F)$, $m=e(F)$ edges and $t_3(F)$ triangles. If $K_n\setminus F$ has a triangle decomposition, then all its degrees are even and its number of edges is divisible by $3$. We call $F$ \emph{divisible} if these two conditions hold, that is, if
+\begin{equation}
+  a_v\equiv n-1\pmod2\quad(v\in[n]),\qquad 3\;\Big|\;\binom n2-m .
+  \label{eq:divisible}
+\end{equation}
+All logarithms are natural, and we put
+\begin{equation}
+  L_n:=\frac{n(n-1)}6(\log n-2),\qquad c:=\frac1{12}+\frac{\log2}2,\qquad C_0:=\frac{19}{72}+\frac12\log\frac32,
+  \label{eq:constants}
+\end{equation}
+\begin{equation}
+  \calA(F):=\exp\Bigl(L_n+cn+C_0-\frac m3\log n+\frac1{4n}\sum_va_v^2-\frac{m^2}{3n^2}\Bigr).
+  \label{eq:AF}
+\end{equation}
+
+\begin{theorem}
+\label{thm:main}
+Let $\alpha\ge0$ and $C\ge0$ be fixed. There is a function $\epsilon(n)\to0$, which depends only on $\alpha$ and $C$, such that
+\begin{equation}
+  \Bigl|\frac{\TD(K_n\setminus F)}{\calA(F)\,\ee^{-t_3(F)/n}}-1\Bigr|\le\epsilon(n)
+  \label{eq:main}
+\end{equation}
+for every $n$ and every divisible graph $F$ on $[n]$ with $\Delta(F)\le n^\alpha$, provided that
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item $\alpha<\frac1{300}$, or
+  \item $\alpha<\frac1{200}$ and $\max_va_v-\min_va_v\le C$.
+\end{enumerate}
+\end{theorem}
+
+In particular all these graphs $K_n\setminus F$ have triangle decompositions when $n$ is large. Existence was known, since the minimum degree of $K_n\setminus F$ is $n-o(n)$; see Barber, K\"uhn, Lo and Osthus~\cite{BKLO2016} and Delcourt and Postle~\cite{DelcourtPostle2021}. Theorem~\ref{thm:main} determines the number itself up to a factor $1+o(1)$.
+
+The three terms in the exponent have different origins. The power $n^{-m/3}$ and the degree terms are already visible when one averages over graphs with given degrees. The term $-t_3(F)/n$ depends on the structure of $F$. It is there because the two ends of an edge of $F$ exclude fewer third points when their neighbourhoods in $F$ overlap. Apart from edges, paths with two edges (through $\sum_va_v^2$) and triangles, no small subgraph of $F$ has a term in the formula.
+
+For $f$-regular $F$ we have $m=nf/2$, and $\frac{f^2}4-\frac{f^2}{12}=\frac{f^2}6$. The divisibility conditions become
+\begin{equation}
+  f\equiv n-1\pmod2,\qquad nf\equiv n(n-1)\pmod6 ,
+  \label{eq:div-regular}
+\end{equation}
+and $\calA(F)$ is equal to
+\begin{equation}
+  \calA(n,f):=\sqrt{\tfrac32}\;\ee^{19/72}\Bigl(\frac n{\ee^2}\Bigr)^{n(n-1)/6}\ee^{cn}\,n^{-nf/6}\,\ee^{f^2/6}.
+  \label{eq:Anf}
+\end{equation}
+
+\begin{corollary}
+\label{cor:regular}
+Let $\alpha<\frac1{200}$ be fixed. Uniformly over all integers $0\le f\le n^\alpha$ with~\eqref{eq:div-regular} and all $f$-regular graphs $F$ on $[n]$,
+\[
+  \TD(K_n\setminus F)=(1+o(1))\,\calA(n,f)\,\ee^{-t_3(F)/n}.
+\]
+\end{corollary}
+
+The factor $\ee^{-t_3(F)/n}$ can be small. If $F$ is a disjoint union of complete graphs $K_{f+1}$, then $t_3(F)/n=f(f-1)/6$. For a typical regular graph it is close to one, as the next theorem shows. Its part~(a) reaches much larger degrees. Let $\calG(n,f)$ be the set of $f$-regular graphs on $[n]$, let $a_I(n)$ be the number of sets of $I$ pairwise edge-disjoint triangles in $K_n$, and let $s!!=s(s-2)(s-4)\cdots$.
+
+\begin{theorem}[Averages over regular graphs]
+\label{thm:mean}
+Let $\varepsilon,\kappa_0>0$ be fixed. The following estimates are uniform over all $n$ and $f$ in the stated ranges that satisfy~\eqref{eq:div-regular}. Here $\Exp$ is the mean over a uniformly random $F\in\calG(n,f)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+  \item For $1\le f\le n^{1/3-\varepsilon}$ we have $\Exp\,\TD(K_n\setminus F)=(1+o(1))\,\calA(n,f)$.
+  \item For $n^{\kappa_0}\le f\le n^{1/3-\varepsilon}$ and $I=\frac{n(n-1)-nf}6$,
+  \[
+    \calA(n,f)=(1+o(1))\;a_I(n)\,2^{n-1}\,(nf)!!\;n^{-nf}\,\ee^{f(f+1)/4}.
+  \]
+  \item Let $\alpha<\frac1{200}$ be fixed and $1\le f\le n^\alpha$. For large $n$ and every $\epsilon_n>0$ the inequality $t_3(F)\le\epsilon_nn$ holds for all but a proportion of at most $\frac43f^3/(n\epsilon_n)$ of the graphs $F\in\calG(n,f)$. If $\epsilon_n\to0$, then all $F$ with this property satisfy $\TD(K_n\setminus F)=(1+o(1))\,\calA(n,f)$. One can take $\epsilon_n=n^{-1/2}$, for example.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Applications}
+
+A \emph{partial system} on $[n]$ is a set of triples of which any two have at most one common point.
+
+\begin{corollary}[Sparse partial systems in random Steiner triple systems]
+\label{cor:partial}
+Let $\alpha<\frac1{300}$ be fixed, let $n\equiv1,3\pmod6$, and let $\calQ$ be a partial system with $b$ blocks on $[n]$ in which every point $v$ lies in $r_v\le\frac12n^\alpha$ blocks. Let $t_3(\calQ)$ be the number of triangles in the graph of all pairs that are covered by $\calQ$. If $\mathbf S$ is a uniformly random Steiner triple system on $[n]$, then uniformly
+\begin{equation}
+  \Prob(\calQ\subseteq\mathbf S)=(1+o(1))\,n^{-b}\exp\Bigl(\frac1n\sum_vr_v^2-\frac{3b^2}{n^2}-\frac{t_3(\calQ)}n\Bigr).
+  \label{eq:partial-prob}
+\end{equation}
+In particular $\Prob(\calQ\subseteq\mathbf S)=(1+o(1))\,n^{-b}$ if $b\cdot\max_vr_v=o(n)$.
+\end{corollary}
+
+So the number of blocks of $\calQ$ may grow, even beyond linear order in $n$. All triangles of the graph count in $t_3(\calQ)$, not only the $b$ blocks. The exponent in~\eqref{eq:partial-prob} is at least $b/n$, so the correction does not disappear when $b$ is linear in $n$. It is of constant order if in addition $\sum_vr_v^2=O(n)$. For example, $b$ pairwise disjoint triples all belong to $\mathbf S$ with probability $(1+o(1))\,n^{-b}\exp(\frac{2b}n-\frac{3b^2}{n^2})$, uniformly for $0\le b\le n/3$. For partial Latin squares of a fixed size, Kopfov\'a, Kwan, Montgomery and Petrova~\cite{KKMP2026} recently proved the corresponding statement for random Latin squares.
+
+A \emph{parallel class} of a Steiner triple system is a set of blocks that partitions the point set. It exists only if $n\equiv3\pmod6$. Kwan~\cite{Kwan2020} proved that a random system has $((1+o(1))\frac n{2\ee^2})^{n/3}$ parallel classes with high probability, and that no system has more than that, where in both statements the factor $1+o(1)$ is inside the base. For the mean we obtain the exact constant.
+
+\begin{corollary}[Mean number of parallel classes]
+\label{cor:parallel}
+As $n\to\infty$ with $n\equiv3\pmod6$, the mean number of parallel classes in a uniformly random Steiner triple system on $[n]$ is
+\[
+  (1+o(1))\,\sqrt3\;\ee^{1/3}\Bigl(\frac n{2\ee^2}\Bigr)^{n/3}.
+\]
+\end{corollary}
+
+A \emph{$3$-group divisible design} ($3$-GDD) of type $g^u$ consists of a partition of $gu$ points into $u$ groups of size $g$ and a set of triples such that every pair of points from different groups is in exactly one triple and no triple contains two points of the same group. For $u\ge3$ these designs exist if and only if $g(u-1)$ is even and $6$ divides $g^2u(u-1)$, by a theorem of Hanani~\cite{Hanani1975}. With $n=gu$ the two conditions are $n\equiv g\pmod2$ and $6\mid n(n-g)$.
+
+\begin{corollary}[Group divisible designs]
+\label{cor:gdd}
+Let $\alpha<\frac1{200}$ be fixed. Uniformly over all $n$ and all divisors $g$ of $n$ with $1\le g\le n^\alpha$, $n\equiv g\pmod2$ and $6\mid n(n-g)$, the number of $3$-GDDs of type $g^{n/g}$ on $[n]$ with given groups is
+\[
+  (1+o(1))\,\sqrt{\tfrac32}\;\exp\Bigl(\frac{19}{72}+\frac{g-1}6\Bigr)\Bigl(\frac n{\ee^2}\Bigr)^{n(n-1)/6}\ee^{cn}\,n^{-n(g-1)/6}.
+\]
+\end{corollary}
+
+\subsection{Overview of the proof}
+\label{sec:overview}
+
+The proof builds on the method of~\STSP\ for $F=\emptyset$. That method removes a reserve $R$ of $k=n^{\kappa+o(1)}$ points. The blocks through the reserve colour a sparse graph on the other points, and the remaining blocks form a \emph{packing}, that is, a set of edge-disjoint triangles, whose uncovered pairs have prescribed degrees close to $k$. So one never has to complete a packing. In the presence of $F$ we need the number of packings that avoid the graph $F$ and in which the other uncovered pairs have a prescribed degree list $d$. Let $\Omega(F,d)$ be the set of these packings.
+
+\emph{Removing the edges of $F$ one at a time.} If $ab$ is an edge of $F$, a packing in $\Omega(F,d)$ is the same as a packing that avoids $F-ab$, has the degree list $d+\one_a+\one_b$, and leaves the pair $ab$ uncovered. Hence
+\begin{equation}
+  |\Omega(F,d)|=|\Omega(F-ab,\,d+\one_a+\one_b)|\cdot\Prob(ab\text{ is uncovered}),
+  \label{eq:outline-step}
+\end{equation}
+where $\Prob$ is the uniform law on $\Omega(F-ab,d+\one_a+\one_b)$. In practice Section~\ref{sec:removal} estimates the corresponding ratios on the restricted test classes $\calZ_a$ (using the local law of Section~\ref{sec:local} and the smoothing lemma of Section~\ref{sec:tests}) and transfers back to the full counts at the endpoints via Section~\ref{sec:alltests}. After $m$ steps the forbidden graph is empty, and the remaining count is the number of packings with a prescribed list of uncovered degrees, which can be evaluated asymptotically. No comparison of $F$ with a typical graph of the same degrees is needed, and irregular degrees cause no additional difficulty in the formula. There are $m=O(n\Delta)$ factors, so each step is needed with a relative error $o(1/(n\Delta))$.
+
+\emph{A local law of second order.} The main tool is Theorem~\ref{thm:local}. It gives the probability of any bounded configuration of blocks and uncovered pairs, for packings in $\calZ_a(\Fs,d)$ avoiding a given graph $\Fs$, including the terms of relative order $1/N$, where $N$ is the number of points. For one pair $ab$, with $\varphi_v=\deg_{\Fs}v$ and mean degree $\phb$, the correction factor is
+\[
+  1+\frac{1+\varphi_a+\varphi_b-\phb-|\Fs_a\cap\Fs_b|}N+\cdots .
+\]
+When $F$ is removed edge by edge, the common neighbours of the two ends of the removed edge in the remaining forbidden graph complete the triangles present immediately before deletion. Each triangle of $F$ is therefore counted once, at the first removal of one of its edges. This is the source of $-t_3(F)/n$.
+
+\emph{The other steps.} Section~\ref{sec:tests} introduces tests for the graph of uncovered pairs and shows, with alternating cycles in the link of a single point, that changing the tests by constant factors loses almost nothing. Section~\ref{sec:local} proves the local law for packings that pass the tests. Section~\ref{sec:pinning} determines the number of packings with a given list of uncovered degrees when no pair is forbidden. Section~\ref{sec:palettes} computes the mean number of colourings of a random graph by matchings whose supports have different sizes, which is needed for irregular $F$. Section~\ref{sec:alltests} proves that almost all packings pass the tests, for every forbidden graph of small degree. Section~\ref{sec:removal} carries out the removal of the edges, and Section~\ref{sec:reserve} returns from packings to decompositions with three reserve groups, which are no longer exchangeable. Section~\ref{sec:evaluation} evaluates the product and completes the proof of Theorem~\ref{thm:main}. Theorem~\ref{thm:mean} and the applications are proved in Sections~\ref{sec:regular} and~\ref{sec:applications}, and Section~\ref{sec:checks} describes consistency checks.
+
+\emph{The exponents.} The reserve must satisfy $k\le n^{1/100}$, because this is assumed in the second-moment computation of~\inp{Section~5}. The total error of the removal is $O(\Delta X(X+\Delta)/k)$ up to smaller terms, where $X$ bounds the deviations of the uncovered degrees from their mean during the removal. For arbitrary $F$ we have $X=O(\Delta+1)$ and need $\Delta^3=o(k)$. If the degrees of $F$ differ by $O(1)$, we remove $F$ by colour classes of a proper edge colouring. Then $X=O(1)$, and $\Delta^2=o(k)$ suffices. We do not know whether the exponents $\frac1{300}$ and $\frac1{200}$ have any significance beyond this method. Theorem~\ref{thm:mean}(a) shows that the averaged formula continues to hold up to $n^{1/3-\varepsilon}$.
+
+\subsection{Relation to earlier work and dependence on it}
+\label{sec:dependence}
+
+The formula for $F=\emptyset$ is the main theorem of the companion preprint~\STSP, version~5.0 of December 2026 (\url{https://doi.org/10.5281/zenodo.25704666}, concept DOI \url{https://doi.org/10.5281/zenodo.25651760}). Neither preprint has been peer-reviewed by human referees; however, both~\STSP\ (version~5.0) and all main theorems and corollaries of the present paper have been unconditionally formalized in Lean~4.37.0 over Mathlib using only the three standard axioms (see Section~\ref{sec:lean}). The results quoted from~\STSP\ are listed in full in Section~\ref{sec:inputs}. They are results on partial systems, on permanents and random pairings, and a spectral gap for switchings. Wherever a result of~\STSP\ is needed under weaker hypotheses than those stated there, we give a proof. The extensions are the following: packings with prescribed uncovered degrees at every level and not only at special ones (Section~\ref{sec:pinning}), colour classes with unequal supports (Section~\ref{sec:palettes}), concentration for a forbidden graph with arbitrary degrees (Section~\ref{sec:alltests}), and the terms of second order in the local law in the presence of a forbidden graph (Section~\ref{sec:local}). We recover the theorem on $S_n$ for $F=\emptyset$, but this is not an independent proof of it.
+
+Theorem~\ref{thm:mean}(a) for growing $f$ uses in addition the asymptotic number of regular graphs, due to McKay and Wormald~\cite{McKayWormald1991}. The estimate $S_n=((1+o(1))n/\ee^2)^{n^2/6}$, with the factor $1+o(1)$ inside the base, was conjectured by Wilson~\cite{Wilson1974}. Its upper bound is due to Linial and Luria~\cite{LinialLuria2013} and its lower bound to Keevash~\cite{Keevash2018}. For a few graphs $F$, such as a single triangle or a perfect matching, $\TD(K_n\setminus F)$ is an explicit multiple of some $S_{n'}$, see~\eqref{eq:one-point}. Apart from these we are not aware of a previous formula with a relative error $o(1)$ for $F\ne\emptyset$.
+
+\subsection{Notation and conventions}
+\label{sec:notation}
+
+Graphs are simple and labelled. The same letter denotes a graph, its edge set and its adjacency matrix, and a sum of graphs is a disjoint union of edge sets. $G_v$ is the set of neighbours of $v$ in $G$, $e(G)$ the number of edges, $t_3(G)$ the number of triangles, $\Delta(G)$ the maximum degree and $G[V]$ the subgraph induced on $V$. For a symmetric matrix $A$ we write $A(S,T)=\sum_{u\in S,v\in T}A_{uv}$. $J$ is the all-ones matrix and $\one$ the all-ones vector, $\|\cdot\|$ is the Euclidean or spectral norm, $\|\cdot\|_F$ the Frobenius norm, and $(x)_j=x(x-1)\cdots(x-j+1)$. We put
+\[
+  \Dp:=\max(\Delta,1).
+\]
+Constants $C,c>0$ may change from line to line, except for $c$ in~\eqref{eq:constants}. A quantity is \emph{negligible} if it is $O_K(N^{-K})$ for every fixed $K$, with constants that do not depend on the instance. All estimates are uniform over all instances that satisfy the stated hypotheses, and degree lists consist of nonnegative integers.
+
+When we use a reserve, $\kappa$ is a fixed number with $0<\kappa<\frac1{100}$, and $k$ is an integer with $k\asymp n^\kappa$. Since the inequality is strict, any fixed multiple of $k$ is at most $(n-O(k))^{1/100}$ for large $n$. In the proof of Theorem~\ref{thm:main} we fix
+\begin{equation}
+  3\alpha<\kappa<\tfrac1{100}\ \text{ in case (i)},\qquad 2\alpha<\kappa<\tfrac1{100}\ \text{ in case (ii)}.
+  \label{eq:kappa}
+\end{equation}

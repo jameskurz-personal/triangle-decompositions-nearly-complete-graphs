@@ -1,0 +1,156 @@
+% =============================================================================
+\section{Evaluation, and Proof of Theorem~\ref{thm:main}}
+\label{sec:evaluation}
+% =============================================================================
+
+Let $F$ be as in Theorem~\ref{thm:main}, let $\kappa$ be as in~\eqref{eq:kappa}, and let $k\asymp n^\kappa$ be an integer. All $o(1)$ below are uniform over these $F$ and over all $F$-patterns $\pi=(R,t)$ with $|R|=k$. Put
+\[
+  N=n-k,\qquad L=N-k+1,\qquad\rho=\sum_{s\in R}a_s\le k\Delta,\qquad\mu=\binom k2,\qquad\lambda=\log N .
+\]
+We compute $\log(c(\pi)|\Omega(F[V_\pi],d_\pi)|)$. It turns out to depend on $\pi$ only through $\rho$, and the terms with $\rho$ cancel.
+
+\subsection{Parameters}
+
+The supports have the sizes $L_s=L-a_s$, by~\eqref{eq:support-size}. Since $R$ contains no edge of $F$, exactly $\rho$ edges are lost when we pass to $F_*:=F[V_\pi]$. In the notation of Section~\ref{sec:removal}, with $d=d_\pi$,
+\begin{equation}
+  D_0=\sum_sL_s=kL-\rho,\qquad M=m-\rho,\qquad D_1=D_0+2M=kL+2m-3\rho,\qquad h:=\frac{D_1}N .
+  \label{eq:parameters}
+\end{equation}
+Each point of $V_\pi$ has at most one neighbour in $R$. A point with a neighbour in $R$ loses one free and one forbidden degree. So the final list is
+\begin{equation}
+  \delta_v=k+a_v-2\cdot\one\Bigl[v\in\bigcup_{s\in R}F_s\cup\im t\Bigr]\qquad(v\in V_\pi).
+  \label{eq:final-list}
+\end{equation}
+It has the parity of $k+n-1\equiv N-1$. By divisibility $\frac13(\binom n2-m)$ is an integer. Subtracting $\mu+\frac12D_0$, which is an integer because the $L_s$ are even, we get
+\begin{equation}
+  \frac13\Bigl(\binom n2-m\Bigr)-\mu-\frac{D_0}2=\frac{N(N-1)-D_1}6=:I .
+  \label{eq:level}
+\end{equation}
+So $6\mid N(N-1)-D_1$. The maximum degree of $F_*$ is at most $\Delta\le n^\alpha$, and by~\eqref{eq:kappa} $\Dp^3/k$, respectively $\Dp^2/k$, is at most a negative power of $n$. If the degrees of $F$ differ by at most $C$, those of $F_*$ differ by at most $C+1$. So Proposition~\ref{prop:removal} applies. Theorem~\ref{thm:pinning} applies to $\delta$ with any $\kappa_0<\kappa$, since all deviations of $\delta_v$ from $h$ are $O(X)$ with $X$ as in Section~\ref{sec:removal}.
+
+\subsection{Collecting the factors}
+
+Multiply~\eqref{eq:palette}, \eqref{eq:removal} and~\eqref{eq:pinning}. The products $\prod_v\delta_v!$ and $\prod_vd_v!$ cancel. Also $D_1!/D_1!!=(D_1-1)!!$ and $D_0!!/(D_0-1)!!=(1+o(1))\sqrt{\pi D_0/2}$. With $\Vs=\sum_{v\in V_\pi}(\delta_v-h)^2$ and the degrees $\varphi_v$ of $F_*$ we get
+\begin{equation}
+\begin{split}
+  \log\bigl(c(\pi)\,|\Omega(F_*,d_\pi)|\bigr)={}&\log a_I(N)+(N-1)\log2+\log(D_1-1)!!-D_1\lambda\\
+  &+\tfrac12\log\tfrac{\pi D_0}2+\sum_{s\in R}\log(L_s-1)!!+\frac{k+h}4\\
+  &-\frac\Vs{4N}-\frac{\Vs^2}{4N^2h^2}+\frac1N\Bigl[M+\sum_v\binom{\varphi_v}2-\frac{M^2}N-t_3(F_*)\Bigr]+o(1).
+\end{split}
+\label{eq:collected}
+\end{equation}
+
+\emph{The last line.} At most $O(k^2)$ points are deleted or have a neighbour in $R$ or belong to $\im t$. Changing the degrees there by $O(1)$ and omitting $k$ points changes the sums of squares of degrees by $O(k^2\Dp^2)=o(n)$. Hence
+\begin{align*}
+  \frac\Vs{4N}&=\frac1{4n}\sum_{v}\Bigl(a_v-\frac{2m}n\Bigr)^2+o(1)=\frac1{4n}\sum_va_v^2-\frac{m^2}{n^2}+o(1),\\
+  \frac{M+\sum_v\binom{\varphi_v}2}N&=\frac1{2N}\sum_v\varphi_v^2=\frac1{2n}\sum_va_v^2+o(1),\qquad\frac{M^2}{N^2}=\frac{m^2}{n^2}+o(1).
+\end{align*}
+Moreover $\Vs^2/(N^2h^2)=O(X^4/k^2)=o(1)$. At most $k\Delta^2$ triangles of $F$ are lost, so $t_3(F_*)/N=t_3(F)/n+o(1)$. The terms $m^2/n^2$ cancel, and the last line of~\eqref{eq:collected} is
+\begin{equation}
+  \frac1{4n}\sum_va_v^2-\frac{t_3(F)}n+o(1).
+  \label{eq:last-line}
+\end{equation}
+
+\emph{The number of packings.} Let $D=D_1$ and $p=D/(N(N-1))=h/(N-1)$, so $Q:=I/B_N=1-p$ and $B_N-I=D/6$. Theorem~\ref{inp:partial} and Stirling's formula, with $\binom N3/B_N=N-2$, give
+\begin{equation}
+\begin{split}
+  \log a_I(N)={}&I\bigl(\log(N-2)-\log Q-2\bigr)-\tfrac D2\log p-\tfrac12\log(2\pi I)-\tfrac32\log p\\
+  &+(N+1)f(Q)+\gpk(Q)+o(1).
+\end{split}
+\label{eq:aI-stirling}
+\end{equation}
+The functions~\eqref{eq:f-g} satisfy $f(1)=\frac5{12}-\frac12\log2$, $f'(1)=\frac1{12}$ and $\gpk(Q)=\log p+\log2-\frac{11}{72}+O(p)$. Table~\ref{tab:terms} contains the resulting values. All errors are $o(1)$, because $h^3=o(N)$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Term & Value up to $o(1)$ \\
+\midrule
+$I\log(N-2)$ & $I\lambda-\frac N3+\frac h3$ \\
+$-I\log Q$ & $\frac D6-\frac{h^2}{12}$ \\
+$-2I$ & $-\frac{N^2-N}3+\frac D3$ \\
+$-\frac D2\log p$ & $-\frac D2(\log D-2\lambda)-\frac h2$ \\
+$-\frac12\log(2\pi I)$ & $-\lambda-\frac12\log\frac\pi3$ \\
+$(N+1)f(Q)$ & $(N+1)\bigl(\frac5{12}-\frac12\log2\bigr)-\frac h{12}$ \\
+$-\frac32\log p+\gpk(Q)$ & $-\frac12(\log h-\lambda)+\log2-\frac{11}{72}$ \\
+\bottomrule
+\end{tabular}
+\caption{The terms of~\eqref{eq:aI-stirling}, for $6I=N(N-1)-D$ and $h=D/N$ with $h\to\infty$ and $h^3=o(N)$.}
+\label{tab:terms}
+\end{table}
+
+\emph{The double factorials.} We have $\log(D-1)!!=\frac D2(\log D-1)+\frac12\log2+o(1)$. Since $\sum_sL_s\log(1-\frac{a_s}L)=-\rho+O(k\Delta^2/N)$,
+\[
+  \sum_{s\in R}\log(L_s-1)!!=\tfrac12\bigl(D_0\log L-\rho-D_0\bigr)+\tfrac k2\log2+o(1).
+\]
+
+\emph{Sum.} In the sum of all terms $\frac D2\log D$, $D\lambda$ and $\frac D2$ cancel. The coefficient of $h$ is $\frac13-\frac12-\frac1{12}+\frac14=0$. Since $D_0/(Nh)\to1$,
+\[
+  \tfrac12\log\tfrac{\pi D_0}2-\tfrac12\log h-\tfrac12\lambda=\tfrac12\log\tfrac\pi2+o(1).
+\]
+The constants are $\frac5{12}-\frac{11}{72}=\frac{19}{72}$ and $-\frac12\log\frac\pi3+\frac12\log\frac\pi2=\frac12\log\frac32$, and the multiples of $\log2$ without a factor $N$ or $k$ cancel. So the constants add up to $C_0$. Apart from $-\frac{N^2-N}3$, which we keep, the terms linear in $N$ are $-\frac N3+\frac{5N}{12}+\frac N2\log2=cN$. We get
+\begin{equation}
+\begin{split}
+  \log\bigl(c(\pi)\,|\Omega(F_*,d_\pi)|\bigr)={}&I\lambda-\frac{N^2-N}3+cN+C_0-\frac{h^2}{12}+\frac{D_0}2(\log L-1)-\frac\rho2\\
+  &+\frac k2\log2+\frac k4+\frac1{4n}\sum_va_v^2-\frac{t_3(F)}n+o(1).
+\end{split}
+\label{eq:summand}
+\end{equation}
+
+\subsection{The sum over the patterns}
+
+For a uniform sequence $R$ of $k$ distinct points and a uniform injection $t$ from the pairs of $R$ to $[n]\setminus R$ the conditions for an $F$-pattern fail with probability $O(k^2\Delta^2/n+k^2\cdot k\Delta/n)=O(k^4/n)$. So there are $(1+O(k^4/n))\,(n)_k(N)_\mu$ patterns, and $\log(N)_\mu=\mu\lambda+o(1)$. If~\eqref{eq:summand} does not depend on $\pi$ up to $o(1)$, then Proposition~\ref{prop:reserve} gives
+\begin{equation}
+  \log\TD(K_n\setminus F)=\mu\lambda+\log\bigl(c(\pi)\,|\Omega(F_*,d_\pi)|\bigr)+o(1).
+  \label{eq:TD-log}
+\end{equation}
+
+\emph{The coefficient of $\lambda$.} We have $\log L=\lambda-\frac{k-1}N+O(\frac{k^2}{N^2})$, and so $\frac{D_0}2\log L=\frac{D_0}2\lambda-\frac{k(k-1)}2+o(1)$. By~\eqref{eq:level} the coefficient of $\lambda$ on the right-hand side of~\eqref{eq:TD-log} is
+\[
+  I+\frac{D_0}2+\mu=\frac{n(n-1)}6-\frac m3 .
+\]
+The terms with $\rho$ cancel exactly. Now $\lambda=\log n-\frac kn-\frac{k^2}{2n^2}+O(\frac{k^3}{n^3})$ gives
+\begin{equation}
+  \Bigl(\frac{n(n-1)}6-\frac m3\Bigr)\lambda=\Bigl(\frac{n(n-1)}6-\frac m3\Bigr)\log n-\frac{nk}6+\frac k6-\frac{k^2}{12}+\frac{km}{3n}+o(1).
+  \label{eq:lambda-n}
+\end{equation}
+
+\emph{The remaining terms.} We have $-\frac{D_0}2-\frac\rho2=-\frac{kL}2=-\frac{nk}2+k^2-\frac k2$, so $\rho$ also disappears here. This shows that~\eqref{eq:summand} does not depend on $\pi$ up to $o(1)$. By~\eqref{eq:parameters}, $h=k+\frac{2m}n+O(\frac{k^2}n)$ and hence
+\[
+  \frac{h^2}{12}=\frac{k^2}{12}+\frac{km}{3n}+\frac{m^2}{3n^2}+o(1).
+\]
+Insert $N=n-k$ in $-\frac{N^2-N}3+cN$. Table~\ref{tab:cancel} lists the coefficients of all remaining monomials.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Monomial & Contributions & Sum \\
+\midrule
+$nk$ & $\frac23-\frac12-\frac16$ & $0$ \\
+$k^2$ & $-\frac13-\frac1{12}+1-\frac12-\frac1{12}$ & $0$ \\
+$k$ & $-\frac13-\frac1{12}-\frac12+\frac12+\frac14+\frac16$ & $0$ \\
+$k\log2$ & $-\frac12+\frac12$ & $0$ \\
+$km/n$ & $\frac13-\frac13$ & $0$ \\
+$m^2/n^2$ & $-\frac13$ & $-\frac13$ \\
+$n^2$ and $n$ & $-\frac13n^2$ and $(\frac13+c)n$ & $-\frac{n(n-1)}3+cn$ \\
+\bottomrule
+\end{tabular}
+\caption{The coefficients in~\eqref{eq:TD-log} after the substitution $N=n-k$.}
+\label{tab:cancel}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Adding the terms of Table~\ref{tab:cancel} to the first term on the right-hand side of~\eqref{eq:lambda-n}, to $C_0$ and to~\eqref{eq:last-line} we get
+\[
+  \log\TD(K_n\setminus F)=L_n+cn+C_0-\frac m3\log n+\frac1{4n}\sum_va_v^2-\frac{m^2}{3n^2}-\frac{t_3(F)}n+o(1),
+\]
+uniformly over all $F$ as in the theorem. This is~\eqref{eq:main}.
+\end{proof}
+
+The term $-\frac{m^2}{3n^2}$ comes from $-\frac{h^2}{12}$, that is, from the number of packings. The two terms $\pm\frac{m^2}{n^2}$ from the variance of the final list and from the mean forbidden degree have cancelled.

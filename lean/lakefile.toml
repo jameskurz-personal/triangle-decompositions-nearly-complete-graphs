@@ -1,0 +1,29 @@
+name = "td_host"
+version = "0.1.0"
+defaultTargets = ["TdHost", "TdHostSolution", "TdHostAudit", "TdHostAxiomSweep"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[require]]
+name = "sts_v4"
+git = "https://github.com/jameskurz-personal/steiner-triple-systems-asymptotics.git"
+rev = "61e1526307b8a7b398685c0305e6d49ef5ec5947"
+subDir = "lean"
+
+[[lean_lib]]
+name = "TdHost"
+
+[[lean_lib]]
+name = "TdHostChallenge"
+
+[[lean_lib]]
+name = "TdHostSolution"
+
+[[lean_lib]]
+name = "TdHostAudit"
+
+[[lean_lib]]
+name = "TdHostAxiomSweep"

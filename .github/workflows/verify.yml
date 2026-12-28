@@ -1,0 +1,102 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python consistency checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deterministic consistency checks (25,908 assertions)
+        run: ./verify_all.sh --python-only
+
+  lean-build:
+    name: Lean hygiene and strict build
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      cache_key: ${{ steps.sources.outputs.cache_key }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fingerprint of the sources
+        id: sources
+        run: |
+          BASE="lean-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/*.lean', 'lean/TdHost/**/*.lean', 'lean/scripts/KernelComparator.lean') }}"
+          echo "base_key=$BASE" >> "$GITHUB_OUTPUT"
+          echo "cache_key=$BASE-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Materialize dependencies and fetch Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Restore an earlier build of these sources
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/build
+            lean/.lake/packages/sts_v4/lean/.lake/build
+          key: ${{ steps.sources.outputs.cache_key }}
+          restore-keys: ${{ steps.sources.outputs.base_key }}-
+      - name: Gates 1 and 2 (hygiene and strict lake build --wfail)
+        timeout-minutes: 330
+        run: ./lean/verify_all.sh --keep-build --build-only
+      - name: Save successful build
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/build
+            lean/.lake/packages/sts_v4/lean/.lake/build
+          key: ${{ steps.sources.outputs.cache_key }}
+
+  lean-audit:
+    name: Lean kernel replay, TdHostAxiomSweep, and 10/10 comparator
+    needs: lean-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Materialize dependencies and fetch Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Restore exact build from lean-build
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/build
+            lean/.lake/packages/sts_v4/lean/.lake/build
+          key: ${{ needs.lean-build.outputs.cache_key }}
+          fail-on-cache-miss: true
+      - name: Verify compiled artifacts restored
+        run: |
+          test -s lean/.lake/build/lib/lean/TdHostSolution.olean
+          test -s lean/.lake/build/lib/lean/TdHostChallenge.olean
+          test -s lean/.lake/packages/sts_v4/lean/.lake/build/lib/lean/StsV4/Partial/Theorem12.olean
+      - name: Gates 1, 3, 4, and 5 (hygiene, leanchecker, TdHostAudit + TdHostAxiomSweep, KernelComparator)
+        run: ./verify_all.sh --lean-only --skip-build

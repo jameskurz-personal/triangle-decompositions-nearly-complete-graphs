@@ -1,0 +1,106 @@
+% The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs
+% Build:  tectonic paper.tex
+\documentclass[11pt,a4paper]{article}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\def\UrlBreaks{\do\/\do-}
+\hypersetup{pdfauthor={James Kurz},pdftitle={The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TD}{\mathrm{TD}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\gpk}{\mathsf{g}}
+\newcommand{\pb}{\bar p}
+\newcommand{\phb}{\bar\varphi}
+\newcommand{\dfc}{\mathfrak{d}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\Fs}{\mathsf{F}}
+\newcommand{\Qs}{\mathsf{Q}}
+\newcommand{\Vs}{\mathsf{V}}
+\newcommand{\Us}{\mathsf{U}}
+\newcommand{\Tm}{\mathsf{T}}
+\newcommand{\nb}{\mathsf{b}}
+\newcommand{\nf}{\mathsf{f}}
+\newcommand{\Dp}{\Delta_{\scriptscriptstyle+}}
+\newcommand{\STSP}{\cite{KurzSTS}}
+\newcommand{\inp}[1]{\cite[#1]{KurzSTS}}
+
+\title{\Large\bfseries\boldmath The Asymptotic Number of Triangle Decompositions\\ of Nearly Complete Graphs}
+\author{James Kurz\thanks{Independent researcher. Email: \texttt{james.kurz@gmail.com}. ORCID: \href{https://orcid.org/0009-0005-1784-7675}{0009-0005-1784-7675}. This work is licensed under CC BY 4.0. The use of AI systems and the state of verification are described in the declarations before the references.}}
+\date{December 2026 (version 2.0)}
+
+\allowdisplaybreaks
+\emergencystretch=2.2em
+\raggedbottom
+\setlength{\tabcolsep}{5pt}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $F$ be a graph with $m$ edges, degrees $a_v$ and $t_3(F)$ triangles on $n$ labelled points, and suppose that the complement $K_n\setminus F$ satisfies the two divisibility conditions that are necessary for a decomposition into triangles. We prove that the number of these decompositions is
+\[
+  (1+o(1))\,\sqrt{\tfrac32}\;\ee^{\frac{19}{72}}\Bigl(\frac n{\ee^2}\Bigr)^{\!\frac{n(n-1)}6}\ee^{\left(\frac1{12}+\frac{\log2}2\right)n}\;
+  n^{-\frac m3}\exp\Bigl(\frac1{4n}\sum_va_v^2-\frac{m^2}{3n^2}-\frac{t_3(F)}n\Bigr),
+\]
+uniformly over all such $F$ of maximum degree at most $n^\alpha$ for every fixed $\alpha<\frac1{300}$, and for every fixed $\alpha<\frac1{200}$ if the degrees of $F$ differ by $O(1)$, in particular if $F$ is regular. So up to a factor $1+o(1)$ the count depends on $F$ only through its number of edges, the sum of the squares of its degrees, and its number of triangles. The proof removes the edges of $F$ one at a time from the forbidden graph. A local law of second order for random packings of triangles gives the cost of each removal, and every triangle of $F$ is charged exactly once. We deduce asymptotic formulas for the number of $3$-group divisible designs with small groups, for the mean number of parallel classes in a random Steiner triple system, which is $(1+o(1))\sqrt3\,\ee^{1/3}(n/(2\ee^2))^{n/3}$, and for the probability that a random Steiner triple system contains a given sparse partial system, whose size may grow with $n$. For the average over all $f$-regular graphs the formula holds up to $f\le n^{1/3-\varepsilon}$. The proof builds on results from the author's companion preprint on the number of Steiner triple systems ($F=\emptyset$), and the complete proof of all main results in both preprints has been formally verified in Lean~4.37.0 using only the standard axioms.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/sec01_intro}
+\input{sections/sec02_inputs}
+\input{sections/sec03_tests}
+\input{sections/sec04_locallaw}
+\input{sections/sec05_pinning}
+\input{sections/sec06_palettes}
+\input{sections/sec07_alltests}
+\input{sections/sec08_removal}
+\input{sections/sec09_reserve}
+\input{sections/sec10_evaluation}
+\input{sections/sec11_regular}
+\input{sections/sec12_applications}
+\input{sections/sec13_checks}
+\input{sections/declarations}
+\input{sections/references}
+
+\end{document}

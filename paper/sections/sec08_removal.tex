@@ -1,0 +1,92 @@
+% =============================================================================
+\section{Removing the Forbidden Graph Edge by Edge}
+\label{sec:removal}
+% =============================================================================
+
+Again $0<\kappa<\frac1{100}$ and $k\asymp N^\kappa$. Let $F_*$ be a graph on $V$, $|V|=N$, with degrees $\varphi_v$, $M$ edges and maximum degree $\Delta$. Let $d$ be a list with $d_v\in\{k-2,k-1,k\}$ for all $v$ and $d_v=k$ outside a set of $O(k^2)$ points. Put
+\begin{equation}
+  \delta:=d+\varphi,\qquad D_0:=\sum_vd_v,\qquad D_1:=\sum_v\delta_v=D_0+2M ,
+  \label{eq:delta}
+\end{equation}
+and suppose that $\delta_v\equiv N-1\pmod2$ for all $v$ and $6\mid N(N-1)-D_1$.
+
+\begin{proposition}
+\label{prop:removal}
+Let $\omega(N)\to\infty$ be a fixed function and $C\ge0$ a constant, and assume that
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item $\Dp^3\le k/\omega(N)$, or
+  \item $\Dp^2\le k/\omega(N)$ and $\max_v\varphi_v-\min_v\varphi_v\le C$.
+\end{enumerate}
+Then, uniformly over all such $F_*$ and $d$, both sides of the following equation are positive for large $N$, and
+\begin{equation}
+\begin{split}
+  |\Omega(F_*,d)|={}&(1+o(1))\,|\Omega(\emptyset,\delta)|\;\prod_v\frac{\delta_v!}{d_v!}\;\frac{D_0!!}{D_1!!}\\
+  &\times\exp\Bigl(\frac1N\Bigl[M+\sum_v\binom{\varphi_v}2-\frac{M^2}N-t_3(F_*)\Bigr]\Bigr).
+\end{split}
+\label{eq:removal}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Order of the edges.} In case~(i) let $e_1,\dots,e_M$ be any order of the edges of $F_*$. In case~(ii) take a proper edge colouring of $F_*$ itself with $\Delta+1$ colours, which exists by Vizing's theorem~\cite{Vizing1964}, and order the edges by colour. For $0\le t\le M$ let
+\[
+  \Fs_t:=\{e_{t+1},\dots,e_M\},\qquad d_t:=d+\deg_{\{e_1,\dots,e_t\}},\qquad D_t^\circ:=D_0+2t,\qquad h_t:=\frac{D_t^\circ}N .
+\]
+So $(\Fs_0,d_0)=(F_*,d)$ and $(\Fs_M,d_M)=(\emptyset,\delta)$, and $D_t^\circ$ is the sum of $d_t$.
+
+\emph{Spread of the degrees.} In case~(i) all entries of $d_t$ are in $[k-2,k+\Delta]$, and so is their mean $h_t$. So $|d_{t,v}-h_t|\le X:=\Delta+2$. In case~(ii) every point $v$ has $\varphi_v\ge\Delta-C$, so it misses at most $C+1$ of the $\Delta+1$ colours. If $e_t$ has the $q$th colour, then at least $q-1-(C+1)$ and at most $q$ edges at $v$ have been removed. So all entries of $d_t$ are in $[k+q-C-4,k+q]$, and $|d_{t,v}-h_t|\le X:=C+4$. In both cases $X=o(k^{1/2})$ and $\Delta=o(k)$, and $h_t=k(1+o(1))$. So~\eqref{eq:H} holds for $\Fs_t$ and $d_t$ with any fixed $\kappa_0<\kappa$, uniformly in $t$. For all $t$ we use the common bounds
+\begin{equation}
+  \varepsilon_{\mathrm{rem}}:=C'\Bigl(\frac{X(X+\Delta)}{kN}+\frac{k^2}{N^2}\Bigr)
+  \label{eq:eps-rem}
+\end{equation}
+for the errors in Corollary~\ref{cor:one-pair}.
+
+\emph{One step.} Let $e_t=ab$. A packing in $\Omega(\Fs_{t-1},d_{t-1})$ is the same as a packing in $\Omega(\Fs_t,d_t)$ in which $ab$ is free. The two free leaves differ by the pair $ab$ only, and $h_t-h_{t-1}=2/N$. So every statistic in~\eqref{eq:tests} and every bound changes by $O(1)$. For $a'\in\{\frac12,1,2\}$ let $B_{t,a'}$ be the number of packings in $\calZ_{a'}(\Fs_t,d_t)$ in which $ab$ is free. For large $N$
+\begin{equation}
+  B_{t,1/2}\le Z_1(\Fs_{t-1},d_{t-1})\le B_{t,2},\qquad 0\le B_{t,2}-B_{t,1/2}\le Z_2(\Fs_t,d_t)-Z_{1/2}(\Fs_t,d_t).
+  \label{eq:sandwich}
+\end{equation}
+Since also $B_{t,1/2}\le B_{t,1}\le B_{t,2}$, Lemma~\ref{lem:smoothing} shows that $Z_1(\Fs_{t-1},d_{t-1})$ and $B_{t,1}$ differ by a negligible proportion of $Z_1(\Fs_t,d_t)$. If $Z_1(\Fs_t,d_t)>0$, let $P_t$ be the probability that $e_t$ is free in the uniform law on $\calZ_1(\Fs_t,d_t)$. Then
+\begin{equation}
+  Z_1(\Fs_{t-1},d_{t-1})=Z_1(\Fs_t,d_t)\,\bigl(P_t+\text{negligible}\bigr),
+  \label{eq:one-step}
+\end{equation}
+and by Corollary~\ref{cor:one-pair}, with the degrees $\varphi_{t,v}$ of $\Fs_t$, that is, of the graph \emph{after} the removal of $ab$,
+\begin{equation}
+  P_t=\frac{d_{t,a}d_{t,b}}{D_t^\circ}\Bigl(1+\frac1N\Bigl[1+\varphi_{t,a}+\varphi_{t,b}-\frac{2(M-t)}N-|(\Fs_t)_a\cap(\Fs_t)_b|\Bigr]+O(\varepsilon_{\mathrm{rem}})\Bigr).
+  \label{eq:Pt}
+\end{equation}
+In particular $P_t\asymp k/N$. So the negligible error in~\eqref{eq:one-step} is also negligible relative to $P_t$, and $Z_1(\Fs_{t-1},d_{t-1})>0$.
+
+\emph{The two ends.} At $t=M$ the list $\delta$ satisfies~\eqref{eq:window} with $h=h_M$, since its deviations from the mean are at most $X$. By Theorem~\ref{thm:pinning}, $\Omega(\emptyset,\delta)\neq\emptyset$, and by Lemma~\ref{lem:empty-tests} $Z_1(\emptyset,\delta)=(1-o(1))|\Omega(\emptyset,\delta)|>0$. By~\eqref{eq:one-step} and downward induction $Z_1(\Fs_t,d_t)>0$ for all $t$, and so~\eqref{eq:Pt} holds for all $t$. At $t=0$ we have $\Omega(F_*,d)\ne\emptyset$, and the list $d$ satisfies the hypothesis of Proposition~\ref{prop:alltests}. So $Z_1(F_*,d)=(1-o(1))|\Omega(F_*,d)|$. This proposition is \emph{not} applied to the intermediate lists $d_t$, which need not be constant outside $O(k^2)$ points. Consequently
+\begin{equation}
+  |\Omega(F_*,d)|=(1+o(1))\,|\Omega(\emptyset,\delta)|\prod_{t=1}^MP_t .
+  \label{eq:product}
+\end{equation}
+
+\emph{The leading factors.} The numbers $d_{t,a}$ and $d_{t,b}$ are the degrees at the ends of $e_t$ after they have been increased. At a point $v$ these are $d_v+1,\dots,d_v+\varphi_v$ in the course of the process. So the product of all $d_{t,a}d_{t,b}$ is $\prod_v\delta_v!/d_v!$. Also $\prod_{t=1}^M(D_0+2t)=D_1!!/D_0!!$.
+
+\emph{The terms of order $1/N$.} At $v$ the values of $\varphi_{t,v}$ after the successive removals are $\varphi_v-1,\dots,1,0$. Hence
+\begin{equation}
+  \sum_{t=1}^M(\varphi_{t,a}+\varphi_{t,b})=\sum_v\binom{\varphi_v}2,\qquad
+  \sum_{t=1}^M\frac{2(M-t)}N=\frac{M(M-1)}N .
+  \label{eq:telescope}
+\end{equation}
+The number $|(\Fs_t)_a\cap(\Fs_t)_b|$ counts the triangles of $F_*$ that contain $e_t$ and whose other two edges are removed later. Every triangle has a unique edge that is removed first, also if it shares edges with other triangles. So
+\begin{equation}
+  \sum_{t=1}^M|(\Fs_t)_a\cap(\Fs_t)_b|=t_3(F_*) .
+  \label{eq:triangles}
+\end{equation}
+Replacing $M(M-1)/N$ by $M^2/N$ changes the exponent in~\eqref{eq:removal} by $M/N^2=o(1)$.
+
+\emph{The errors.} We have $M\le N\Delta/2$. The bracket in~\eqref{eq:Pt} is $O(\Dp)$. So taking logarithms costs $O(M\Dp^2/N^2)=O(\Dp^3/N)$, and
+\begin{equation}
+  M\,\varepsilon_{\mathrm{rem}}=O\Bigl(\frac{\Delta X(X+\Delta)}k+\frac{\Delta k^2}N\Bigr).
+  \label{eq:total-error}
+\end{equation}
+In case~(i) the first term is $O(\Dp^3/k)$, and in case~(ii) it is $O(\Dp^2/k)$. Both are $O(1/\omega(N))$, and the other terms tend to zero because $\Delta\le k$ and $k^3=o(N)$.
+\end{proof}
+
+The bound~\eqref{eq:total-error} and the condition $k\le N^{1/100}$ are the only sources of the exponents in Theorem~\ref{thm:main}. In case~(ii) it is essential to colour $F_*$ and not a larger graph from which $F_*$ is obtained by deleting points, since the larger graph may have a larger maximum degree.
+
+There is no term for a cycle of length four, for a pair of triangles with a common edge, or for a complete graph $K_4$ in~\eqref{eq:removal}, apart from the triangles they contain, which number $0$, $2$ and $4$. We do not claim an expansion of the local law to higher order. The proof only shows that the sum of all remaining terms over the whole removal is $o(1)$.
