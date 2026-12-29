@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs"
+authors:
+  - family-names: Kurz
+    given-names: James
+    email: james.kurz@gmail.com
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+version: "2.0.0"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25703383"
+url: "https://hexagonmath.org/2612.09921"
+repository-code: "https://github.com/jameskurz-personal/triangle-decompositions-nearly-complete-graphs"
+license: CC-BY-4.0
