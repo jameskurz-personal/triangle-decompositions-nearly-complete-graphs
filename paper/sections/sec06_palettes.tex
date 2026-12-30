@@ -152,3 +152,45 @@ Apply Lemma~\ref{inp:disjoint} successively to $\sigma_iG_i$ and $F_*+\sigma_1G_
 \]
 With $\psi=(f_i-1)^2$ and Proposition~\ref{prop:palette} we get $f_i\to1$ in $L^2(\QQ_*)$. With $\psi=f_i^2f_{i'}^2$ we get $\Exp_{\QQ_*}[f_i^2f_{i'}^2]\le1+o(1)$. The lower bounds follow from convergence in probability, and the statement for $f_if_{i'}$ follows from the Cauchy--Schwarz inequality.
 \end{proof}
+
+\subsection{Analytic extension: quantitative palette variance rate and \texorpdfstring{$(g-1)$}{(g-1)}-fold tuple bound}
+\label{sec:palette-rate}
+
+Proposition~\ref{prop:palette} records only $\Exp_\mu[(f_i-1)^2]=o(1)$ without an explicit rate, and Proposition~\ref{prop:tuples} displays only products of two densities. Keeping track of the explicit error bounds already proved in Lemmas~\ref{lem:integral}--\ref{lem:simplicity} and the invariant-function inequality inside the proof of Proposition~\ref{prop:tuples} yields the following quantitative form. Added in version~2.1 to support companion limit-law work, this result is an \emph{analytic paper lemma outside the Lean~4.37.0 development}.
+
+\begin{lemma}[Quantitative palette variance rate and $(g-1)$-fold invariant-function bound (analytic paper lemma, outside Lean)]
+\label{lem:palette-rate}
+In the reserve-colouring setup of Section~\ref{sec:palettes} with $k\asymp N^{1/200}$ and any fixed number $g\ge3$ of palette classes satisfying conditions~\textup{(P1)}--\textup{(P2)} (supports omitting $O(k)$ points per colour and at most two colours per point):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+  \item Under the uniform law $\mu$ on simple graphs of degree list $d^{(i)}$, the normalized matching-colouring density $f_i:=\col(G_i)/\Exp_\mu[\col]$ satisfies
+  \begin{equation}
+    \Exp_\mu\!\bigl[(f_i-1)^2\bigr]=\frac{1+o(1)}{6k}=O\!\left(\frac1k\right).
+    \label{eq:palette-rate}
+  \end{equation}
+  \item Under the uniform law $\QQ_j$ on edge-disjoint $(g-1)$-tuples $(G_i)_{i\ne j}$ from their degree classes (taking $q=g-1$ and $F_*=\emptyset$ in Proposition~\ref{prop:tuples}), every nonnegative function $\psi$ of the $(g-1)$-tuple invariant under independent relabelings fixing the $O(k^2)$ exceptional points satisfies $\Exp_{\QQ_j}[\psi]\le(1+o(1))\Exp_{\bigotimes_{i\ne j}\mu_i}[\psi]$. In particular,
+  \begin{equation}
+    \Exp_{\QQ_j}\!\left[\prod_{i\ne j}|f_i-1|^2\right]=O_g\!\left(k^{-(g-1)}\right),
+    \qquad
+    \Exp_{\QQ_j}\!\left[\prod_{i\ne j}f_i^2\right]=1+o(1).
+    \label{eq:g-minus-1-tuples}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:moments-exact} and Lemmas~\ref{lem:integral}--\ref{lem:simplicity}, $\Exp_\mu[f_i^2]=1+\Exp_\mu[(f_i-1)^2]$ is given by $\exp(\text{main}+\text{errors})$ plus the discarded localization tail in Lemma~\ref{lem:integral} and the atypical-cell tail in Lemma~\ref{lem:cells} (both exponentially small even relative to $\ee^{-k^2/4}$). Collecting every quantitative error term from Lemmas~\ref{lem:integral} and~\ref{lem:simplicity} at $k\asymp N^{1/200}$ gives:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item replacing palettes in the ball about $J$ (Lemma~\ref{lem:integral}): $O(k^3 N^{-2/5})$, giving $k\cdot\text{error}=O(N^{-19/50})$;
+  \item cubic remainder of~\eqref{eq:local-perm} (Lemma~\ref{lem:integral}): $O(Nk^3 N^{-6/5})$, giving $k\cdot\text{error}=O(N^{-9/50})$;
+  \item Gaussian ball truncation (Lemma~\ref{lem:integral}): $O(k^3 N^{-1/5})$, giving $k\cdot\text{error}=O(N^{-9/50})$;
+  \item Stirling's formula, $P_0$, and $P_1$ (Lemmas~\ref{lem:integral} and~\ref{lem:simplicity}): $O(k^3/N)$, giving $k\cdot\text{error}=O(N^{-49/50})$;
+  \item matching input Lemma~\ref{inp:matchings} in $P_1$ and $P_2$ (Lemma~\ref{lem:simplicity}): $O(k^5 N^{-3/10})$, giving $k\cdot\text{error}=O(N^{-27/100})$;
+  \item cell-size estimate in $P_2$ (Lemma~\ref{lem:simplicity}): $O(k^4 N^{-1/10})$, giving $k\cdot\text{error}=O(N^{-3/40})$ (the tightest margin).
+\end{itemize}
+Every error term is therefore $o(1/k)$. The surviving deterministic logarithm in the proof of Proposition~\ref{prop:palette} is
+\[
+  \frac{(k-1)^2}2\log\!\left(\frac{k-1}{k-2}\right)-\frac k2+\frac14
+  =\frac{1}{6k}+O\!\left(\frac{1}{k^2}\right),
+\]
+and exponentiating gives~\eqref{eq:palette-rate}. For~\textup{(ii)}, the decoupling inequality $\Exp_{\QQ_*}\psi\le(1+o(1))\Exp_{\mu_1\otimes\dots\otimes\mu_q}\psi$ proved at the end of Proposition~\ref{prop:tuples} holds for every fixed $q=g-1$ and every nonnegative relabeling-invariant function $\psi$; applying it to $\prod_{i\ne j}|f_i-1|^2$ and $\prod_{i\ne j}f_i^2$ together with~\eqref{eq:palette-rate} (and convergence in probability $f_i\to1$ for the lower bound on $\Exp_{\QQ_j}[\prod_{i\ne j}f_i^2]$) yields~\eqref{eq:g-minus-1-tuples}.
+\end{proof}

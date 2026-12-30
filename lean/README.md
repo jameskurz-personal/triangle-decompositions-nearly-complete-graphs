@@ -2,7 +2,7 @@
 
 **Author:** James Kurz (`james.kurz@gmail.com` · ORCID `0009-0005-1784-7675`), Independent Researcher.
 
-This directory contains the complete, unconditional Lean 4.37.0 formalization of *The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs* (version 2.0), pinning the verified companion library [`StsV4`](https://github.com/jameskurz-personal/steiner-triple-systems-asymptotics) (`61e1526307b8a7b398685c0305e6d49ef5ec5947`) via Lake.
+This directory contains the complete, unconditional Lean 4.37.0 formalization of *The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs* (version 2.0), pinning the verified companion library [`StsV4`](https://github.com/jameskurz-personal/steiner-triple-systems-asymptotics) (`61e1526307b8a7b398685c0305e6d49ef5ec5947`) via Lake. The two analytic extension lemmas added to the manuscript in version 2.1 (Lemma 4.10 and Lemma 6.6) are proved on paper and lie outside this unchanged version 2.0 Lean formalization.
 
 ## Summary Metrics
 

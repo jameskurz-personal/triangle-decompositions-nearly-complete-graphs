@@ -1,16 +1,40 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
 type: software
+message: "Please cite the paper and the version of the accompanying software you used."
 title: "The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs"
-authors:
-  - family-names: Kurz
-    given-names: James
-    email: james.kurz@gmail.com
-    affiliation: "Independent Researcher"
-    orcid: "https://orcid.org/0009-0005-1784-7675"
-version: "2.0.0"
-date-released: "2026-12-28"
+version: "2.1.0"
+date-released: "2026-12-30"
 doi: "10.5281/zenodo.25703383"
 url: "https://hexagonmath.org/2612.09921"
 repository-code: "https://github.com/jameskurz-personal/triangle-decompositions-nearly-complete-graphs"
-license: CC-BY-4.0
+license: MIT
+authors:
+  - family-names: Kurz
+    given-names: James
+    affiliation: Independent Researcher
+    email: james.kurz@gmail.com
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+abstract: >-
+  Determines the asymptotic number of triangle decompositions of a
+  triangle-divisible nearly complete graph K_n \ F up to a uniform factor
+  1 + o(1) from the edge count, degree square sum, and triangle count of F for
+  Delta(F) <= n^alpha (alpha < 1/300, and alpha < 1/200 for bounded degree
+  spread). Includes the Lean 4.37.0 formalization of all v2.0 theorems and
+  paper-only analytic extension Lemmas 4.10 and 6.6 in v2.1.
+keywords:
+  - triangle-decomposition
+  - graph-enumeration
+  - steiner-triple-systems
+  - combinatorial-designs
+  - lean4
+preferred-citation:
+  type: article
+  title: "The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs"
+  version: "2.1.0"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      affiliation: Independent Researcher
+      email: james.kurz@gmail.com
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026

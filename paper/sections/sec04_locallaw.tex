@@ -326,3 +326,41 @@ If $Z_1(\Fs,d)=Z_1(\Fs',d)=0$, there is nothing to prove in~(i). Otherwise $Z_2(
 \label{rem:accuracy}
 The error in Corollaries~\ref{cor:one-pair} and~\ref{cor:switch-law}(ii) is $o(1/(N\Dp))$ if $\Dp X(X+\Delta)=o(h)$ and $\Dp h^2=o(N)$. Under~\eqref{eq:H} alone it need not be, since $X$ can be of order $\sqrt{h\log N}$ and $\Delta$ of order $h$. In Section~\ref{sec:removal} these conditions hold. Corollary~\ref{cor:switch-law}(ii) concerns packings that pass the tests. For triangle decompositions Theorem~\ref{thm:main} gives $\log(\TD(K_n\setminus F')/\TD(K_n\setminus F))=-(t_3(F')-t_3(F))/n+o(1)$, and we do not claim a smaller error for a single switching.
 \end{remark}
+
+\subsection{Analytic extension: homogeneous signed alternating-path contraction}
+\label{sec:hom-contraction}
+
+Proposition~\ref{prop:contraction} and the iteration in Section~\ref{sec:local} treat the specific defect $\dfc=\Prob-\widehat M$ under an initial bound $\delta\le1$ with fixed chain length $j$. Applications to higher packing moments and refined local laws require the same contraction mechanism for general real-valued signed arrays carrying polynomial initial growth $\delta=N^{A_*}$ and arbitrary target precision $\lambda\ge N^{-2}$. Because the argument below was added in version~2.1 to support companion limit-law work, it is recorded here as an explicit numbered \emph{analytic paper lemma outside the Lean~4.37.0 development}.
+
+\begin{lemma}[Homogeneous signed alternating-path contraction (analytic paper lemma, outside Lean)]
+\label{lem:hom-contraction}
+Work in the packing regime of Section~\ref{sec:setting} under~\eqref{eq:H} with $k\asymp N^{1/200}$, $\Delta(\Fs)=O(k)$, and $d_i=k+O(1)$ equal to $k$ except on $O(k^2)$ points (so that by Proposition~\ref{prop:alltests} the spectral norm test~\eqref{eq:norm} holds outside probability $O_K(N^{-K})$ for every fixed $K>0$). Fix real parameters $A_*\ge0$ and $\lambda=\lambda(N)\ge N^{-2}$. Suppose $D(\calS)$ is a real-valued array on bounded prescriptions $\calS$ satisfying $D(\emptyset)=0$ and $D(\calS)=0$ for incompatible $\calS$, together with:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item \emph{Polynomial initial bound:} $|D(\calS)|\le C_{|\calS|}\,w(\calS)\,N^{A_*}$ for every bounded prescription $\calS$.
+  \item \emph{Approximate marginals:} summing an added free pair $uv$ over unused nonforbidden pairs at $u$ yields $(d_u-e_u(\calS))D(\calS)+O_{|\calS|}(w(\calS)h\lambda)$, and summing an added block $xuv$ over $v$ at an unused nonforbidden pair $xu$ yields $D(\calS)-D(\calS+xu)+O_{|\calS|}(w(\calS)\lambda)$.
+  \item \emph{Marked paired-toggle discrepancy:} for every paired toggle bijection $\calS_+\leftrightarrow\calS_-$ of bounded size (Lemma~\ref{lem:paired}), $|D(\calS_+)-D(\calS_-)|\le C_{|\calS_+|}\,w(\calS_+)\,\lambda$.
+  \item \emph{Unrestricted centered chain bound:} for a sufficiently large chain length $j=j(A_*)$ and $\ell\in\{j,j-1\}$, the unrestricted centered alternating-path sum satisfies $\bigl|\frac{N}{h^\ell}\sum_{\mathrm{centered}}D(\calS+\text{chain})\bigr|\le C_{|\calS|,j}\,w(\calS)\,\lambda$.
+\end{enumerate}
+Then for every fixed prescription size $M_0\ge1$, $|D(\calS)|=O_{M_0,A_*}(w(\calS)\,\lambda)$ uniformly over all prescriptions $\calS$ of size at most $M_0$.
+
+Parameters are fixed in the strict non-circular order
+\[
+  A_*\;\longrightarrow\;j=j(A_*)\;\longrightarrow\;t=t(A_*)\text{ iterations}\;\longrightarrow\;M_{\max}(M_0,j,t)\;\longrightarrow\;\text{all-tests exponent }K.
+\]
+In particular, if $D(\calS)=\Exp[\psi\cdot\one_{\calS}]$ for a centered random variable $\psi$ on $\Omega(\Fs,d)$ satisfying $|\psi|\le N^{A_*}$ deterministically, then conditions~\textup{(i)}, \textup{(ii)} (with zero marginal error), and~\textup{(iv)} hold automatically for $j$ chosen so that $N^{A_*+1}(Ch^{-1/10}\log N)^{j-1}\le N^{-2}$.
+\end{lemma}
+
+\begin{proof}
+Set $\eta:=h^{-1/20}$, and suppose at the current iteration that $|D(\calS)|\le C_{|\calS|}\,w(\calS)\,\delta$ holds for all prescriptions of size up to the current horizon, starting from $\delta=N^{A_*}$ by~\textup{(i)}. Put $\xi:=\eta\delta+\lambda$. Fix an open alternating chain of length $\ell\in\{j,j-1\}$ at root $x$ with distinct ends $u_0,u_\ell\ne x$ and pairwise distinct interior vertices avoiding $\calS\cup\{x,u_0,u_\ell\}$. Expanding the $\ell$ free-step weights $A_{ab}/h$ into the centered product plus all nonempty dummy-step subsets exactly as in the proof of Proposition~\ref{prop:contraction}, each word with at least one dummy step contracts via~\textup{(ii)} to $D(\calS)+O(w(\calS)\xi)$ before its sign (dummy sums give $1+O(1/N)$, free sums give $(d_u-e_u)/h=1+O(1/h)$ plus marginal error $O(\lambda)$, link sums invoke the block marginal with extra free-pair cost $O(\pb\delta)$ and error $O(\lambda)$, bounded exclusions cost $O(\delta/N)$, and forbidden pairs $xu\in\Fs$ at a link cost $O(k\delta/N)$), and the signs sum to~$1$.
+
+For the centered product, separating unrestricted sequences from sequences with a repeated interior vertex as in~\eqref{eq:inj-unr}, the unrestricted centered sum is $O(w(\calS)\lambda)$ by~\textup{(iv)} (and in the density case $D(\calS)=\Exp[\psi\one_{\calS}]$ with $|\psi|\le N^{A_*}$, each packing passing~\eqref{eq:norm} contributes at most $N^{A_*+1}(Ch^{-1/10}\log N)^{\ell}$, while the all-tests failure event contributes $O_K(N^{A_*+O(\ell)-K})$, totaling $O(w(\calS)N^{-2})\le O(w(\calS)\lambda)$ once $K$ is chosen large after $M_{\max}$). Every coincidence pattern with $r$ distinct link pairs, $m_0=\ell-1-r\ge1$, $q$ dummy steps, $t$ distinct real steps, and $z=\ell-q-t\in[0,m_0]$ contributes by~\eqref{eq:repeat} at most $O(w(\calS)\delta\,N^{-(m_0-z)}h^{-z})=O(w(\calS)\delta h^{-1})=O(w(\calS)\eta\delta)$. Hence
+\[
+  \frac{N}{h^\ell}\sum_{\text{open chains}}D(\calS+\text{chain})=D(\calS)+O(w(\calS)\xi).
+\]
+Applying this contraction successively to the two disjoint open chains in the edge and block comparisons of Lemma~\ref{lem:paired} together with~\textup{(iii)}, and eliminating the auxiliary vertices via~\textup{(ii)} exactly as in~\eqref{eq:edge-skeleton}--\eqref{eq:block-step}, yields
+\[
+  D(\calS+xa)=\pb\,D(\calS)+O(w(\calS)\pb\,\xi),\qquad
+  D(\calS+xbc)=\frac1N\,D(\calS)+O\Bigl(\frac{w(\calS)}{N}\,\xi\Bigr).
+\]
+Induction on prescription size from $D(\emptyset)=0$ upgrades $\delta$ to $O(\eta\delta+\lambda)$, querying sizes at most $M+4j+6$ per step. Fixing $t=t(A_*)$ so that $\eta^t N^{A_*}\le N^{-2}\le\lambda$, then setting $M_{\max}=M_0+t(4j+6)$ and choosing $K$ large relative to $A_*$ and $M_{\max}$, yields $|D(\calS)|=O_{M_0,A_*}(w(\calS)\lambda)$ for all $|\calS|\le M_0$.
+\end{proof}
