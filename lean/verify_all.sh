@@ -41,7 +41,7 @@ fi
 
 echo "=== Gate 1: Source hygiene (zero sorry/admit/axiom/native_decide/unsafe outside TdHostChallenge.lean)"
 rc=0
-grep -rnE '\b(sorry|admit|axiom|native_decide|unsafe)\b' TdHost/ TdHost.lean TdHostSolution.lean TdHostAudit.lean TdHostAxiomSweep.lean scripts/KernelComparator.lean || rc=$?
+grep -rnE '\b(sorry|admit|axiom|native_decide|unsafe)\b' TdHost/ TdHost.lean TdHostSolution.lean TdHostAudit.lean TdHostAxiomSweep.lean TdV21CompensatedAndPalette.lean TdV21Audit.lean scripts/KernelComparator.lean || rc=$?
 if [[ "$rc" -eq 0 ]]; then
   echo "HYGIENE FAILED: forbidden token found outside TdHostChallenge.lean" >&2
   exit 1
@@ -49,13 +49,13 @@ elif [[ "$rc" -ne 1 ]]; then
   echo "HYGIENE FAILED: grep exited with error status $rc" >&2
   exit 1
 fi
-for f in $(find TdHost -name '*.lean') TdHost.lean TdHostChallenge.lean TdHostSolution.lean TdHostAudit.lean TdHostAxiomSweep.lean scripts/KernelComparator.lean; do
+for f in $(find TdHost -name '*.lean') TdHost.lean TdHostChallenge.lean TdHostSolution.lean TdHostAudit.lean TdHostAxiomSweep.lean TdV21CompensatedAndPalette.lean TdV21Audit.lean scripts/KernelComparator.lean; do
   if [[ "$(head -n 1 "$f")" != "module" ]]; then
     echo "HYGIENE FAILED: missing 'module' header on line 1 of $f" >&2
     exit 1
   fi
 done
-echo "  PASS: source hygiene and Lean 4 module headers (125 Lean files)"
+echo "  PASS: source hygiene and Lean 4 module headers (127 Lean files)"
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
   echo "=== Gate 2: Strict Lean 4.37.0 build (--wfail on proof targets + TdHostChallenge spec)"
@@ -63,13 +63,13 @@ if [[ "$SKIP_BUILD" -eq 0 ]]; then
     lake exe cache get || true
   fi
   if [[ -n "$JOBS" ]]; then
-    LEAN_NUM_THREADS="$JOBS" lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep
+    LEAN_NUM_THREADS="$JOBS" lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep TdV21CompensatedAndPalette TdV21Audit
     LEAN_NUM_THREADS="$JOBS" lake build TdHostChallenge
   else
-    lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep
+    lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep TdV21CompensatedAndPalette TdV21Audit
     lake build TdHostChallenge
   fi
-  echo "  PASS: lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep + TdHostChallenge"
+  echo "  PASS: lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep TdV21CompensatedAndPalette TdV21Audit + TdHostChallenge"
 fi
 
 if [[ "$BUILD_ONLY" -eq 1 ]]; then
@@ -82,9 +82,11 @@ LEAN_NUM_THREADS=1 lake env leanchecker TdHostSolution
 LEAN_NUM_THREADS=1 lake env leanchecker TdHost
 LEAN_NUM_THREADS=1 lake env leanchecker TdHostAudit
 LEAN_NUM_THREADS=1 lake env leanchecker TdHostAxiomSweep
-echo "  PASS: leanchecker TdHostSolution, TdHost, TdHostAudit, and TdHostAxiomSweep"
+LEAN_NUM_THREADS=1 lake env leanchecker TdV21CompensatedAndPalette
+LEAN_NUM_THREADS=1 lake env leanchecker TdV21Audit
+echo "  PASS: leanchecker TdHostSolution, TdHost, TdHostAudit, TdHostAxiomSweep, TdV21CompensatedAndPalette, and TdV21Audit"
 
-echo "=== Gate 4: Strict standard-axiom audit (TdHostAudit.lean 43 #guard_msgs + full-project TdHostAxiomSweep.lean)"
+echo "=== Gate 4: Strict standard-axiom audit (TdHostAudit.lean 43 + TdV21Audit.lean 28 #guard_msgs + full-project TdHostAxiomSweep.lean)"
 GUARD_COUNT="$(grep -c '#guard_msgs.*#print axioms' TdHostAudit.lean)"
 if [[ "$GUARD_COUNT" -ne 43 ]]; then
   echo "AXIOM AUDIT FAILED: expected 43 #guard_msgs axiom checks in TdHostAudit.lean, got $GUARD_COUNT" >&2
@@ -92,6 +94,13 @@ if [[ "$GUARD_COUNT" -ne 43 ]]; then
 fi
 lake env lean TdHostAudit.lean
 echo "  PASS: TdHostAudit.lean (all $GUARD_COUNT guarded axiom checks passed strictly on [propext, Classical.choice, Quot.sound])"
+TDV21_GUARD_COUNT="$(grep -c '#guard_msgs.*#print axioms' TdV21Audit.lean)"
+if [[ "$TDV21_GUARD_COUNT" -ne 28 ]]; then
+  echo "AXIOM AUDIT FAILED: expected 28 #guard_msgs axiom checks in TdV21Audit.lean, got $TDV21_GUARD_COUNT" >&2
+  exit 1
+fi
+lake env lean TdV21Audit.lean
+echo "  PASS: TdV21Audit.lean (all $TDV21_GUARD_COUNT guarded axiom checks passed strictly on [propext, Classical.choice, Quot.sound])"
 lake env lean TdHostAxiomSweep.lean
 echo "  PASS: full-project AxiomSweep (all 3,688 project constants)"
 

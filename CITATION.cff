@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "Please cite the paper and the version of the accompanying software you used."
 title: "The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs"
-version: "2.1.0"
+version: "3.0.0"
 date-released: "2026-12-30"
 doi: "10.5281/zenodo.25703383"
 url: "https://hexagonmath.org/2612.09921"
@@ -17,20 +17,31 @@ authors:
 abstract: >-
   Determines the asymptotic number of triangle decompositions of a
   triangle-divisible nearly complete graph K_n \ F up to a uniform factor
-  1 + o(1) from the edge count, degree square sum, and triangle count of F for
-  Delta(F) <= n^alpha (alpha < 1/300, and alpha < 1/200 for bounded degree
-  spread). Includes the Lean 4.37.0 formalization of all v2.0 theorems and
-  paper-only analytic extension Lemmas 4.10 and 6.6 in v2.1.
+  1 + o(1): from three invariants up to Delta(F) <= n^alpha (alpha < 1/300,
+  unrestricted spread) and up to Delta(F) <= n^{1/3 - eps} (bounded spread),
+  and via a cubic-resummed functional equivalent to the one-loop-shifted
+  Cuckler-Kahn maximum-entropy pair-marginal scaling potential up to
+  Delta(F) <= n^{1/2 - eps} (bounded spread). Extends empty-host pinning and
+  regular-graph averages to n^{2/3 - eps}, enumerates 3-GDDs of type g^u up to
+  g <= n^{1/2 - eps}, and establishes sharp L^2 and total-variation
+  parallel-class overlap laws up to k = o(n^{1/3}). Includes the Lean 4.37.0
+  formalization of the v2.0 foundation plus 28 audited finite/algebraic
+  companion theorems (TdV21CompensatedAndPalette.lean) and deterministic
+  Python verification suites.
 keywords:
   - triangle-decomposition
   - graph-enumeration
   - steiner-triple-systems
   - combinatorial-designs
+  - group-divisible-designs
+  - maximum-entropy-scaling
   - lean4
 preferred-citation:
   type: article
   title: "The Asymptotic Number of Triangle Decompositions of Nearly Complete Graphs"
-  version: "2.1.0"
+  version: "3.0.0"
+  doi: "10.5281/zenodo.25703383"
+  url: "https://hexagonmath.org/2612.09921"
   authors:
     - family-names: Kurz
       given-names: James

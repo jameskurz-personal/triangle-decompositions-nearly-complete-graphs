@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   python:
-    name: Python consistency checks
+    name: Python consistency and v3.0 exact checks
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -23,11 +23,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Deterministic consistency checks (25,908 assertions)
+      - name: Deterministic Python verification suite
         run: ./verify_all.sh --python-only
 
   lean-build:
-    name: Lean hygiene and strict build
+    name: Lean hygiene and strict build (v2.0 foundation)
     runs-on: ubuntu-latest
     timeout-minutes: 355
     outputs:

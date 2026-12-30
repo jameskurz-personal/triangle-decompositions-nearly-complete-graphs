@@ -1,6 +1,6 @@
 name = "td_host"
 version = "0.1.0"
-defaultTargets = ["TdHost", "TdHostSolution", "TdHostAudit", "TdHostAxiomSweep"]
+defaultTargets = ["TdHost", "TdHostSolution", "TdHostAudit", "TdHostAxiomSweep", "TdV21CompensatedAndPalette", "TdV21Audit"]
 
 [[require]]
 name = "mathlib"
@@ -27,3 +27,9 @@ name = "TdHostAudit"
 
 [[lean_lib]]
 name = "TdHostAxiomSweep"
+
+[[lean_lib]]
+name = "TdV21CompensatedAndPalette"
+
+[[lean_lib]]
+name = "TdV21Audit"

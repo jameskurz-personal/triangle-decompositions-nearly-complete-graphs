@@ -19,13 +19,18 @@ project:
     (asymptotic number of 3-group divisible designs with small groups), together with the supporting
     propositions and lemmas of Sections 2-12 (including Vizing's Delta+1 edge colouring and the
     McKay-Wormald count of regular graphs). Remark 11.2 is covered only by its algebraic identity
-    (irregular_exponent). The TdHost package has 125 Lean files (29,117 lines: 119 modules in
-    TdHost/** with 28,130 lines and 1,114 source theorem/lemma declarations, plus TdHost.lean,
-    TdHostSolution.lean, TdHostAudit.lean, TdHostAxiomSweep.lean, the standalone Mathlib-only specification
-    TdHostChallenge.lean with 325 lines and 10 intentional theorem stubs, and the 123-line kernel
-    comparator scripts/KernelComparator.lean). All 10 stubs are discharged by one-term wrappers in
-    TdHostSolution.lean. Scope note for manuscript version 2.1: Lemmas 4.10 and 6.6 added in
-    version 2.1 are paper-only analytic extensions outside this unchanged version 2.0 Lean library.
+    (irregular_exponent). The TdHost foundation has 125 unchanged Lean files (29,117 lines: 119
+    modules in TdHost/** with 28,130 lines and 1,114 source theorem/lemma declarations, plus
+    TdHost.lean, TdHostSolution.lean, TdHostAudit.lean, TdHostAxiomSweep.lean, the standalone
+    Mathlib-only specification TdHostChallenge.lean with 325 lines and 10 intentional theorem stubs,
+    and the 123-line kernel comparator scripts/KernelComparator.lean). All 10 stubs are discharged
+    by one-term wrappers in TdHostSolution.lean. An additive Mathlib-only companion module
+    TdV21CompensatedAndPalette.lean (1,459 lines, 28 audited public theorems, checked in
+    TdV21Audit.lean and documented in COMPENSATED_PALETTE_FIDELITY.md; 127 total Lean files and
+    30,683 lines across lean/) formalizes the finite algebraic, Taylor, invariant-restricted
+    decoupling, and bounded-horizon recursion cores behind Lemmas 4.10 and 6.6 and the Section 13
+    compensated local law and edge-deletion telescoping. Full probabilistic derivations of Lemmas
+    4.10 and 6.6 and the higher-degree version 3.0 extensions (Sections 13-16) remain paper-only.
   authors:
     - James Kurz
   responsible_maintainers:
@@ -49,7 +54,7 @@ sources:
       - James Kurz
     id: "10.5281/zenodo.25703383"
     type: paper
-    location: "Version 2.1 (formalizing all version 2.0 main theorems and sections), preprint (December 2026), Theorems 1.1 and 1.3, Corollaries 1.2 and 1.4--1.6, and Sections 2--13 (v2.1 Lemmas 4.10 and 6.6 are paper-only). The concept DOI resolves to the latest version."
+    location: "Version 3.0 (formalizing all version 2.0 main theorems and Sections 2--12 plus the 28-theorem finite/algebraic companion module TdV21CompensatedAndPalette.lean), preprint (December 2026); full probabilistic Lemmas 4.10 and 6.6 and Sections 13--16 remain paper-only. The concept DOI resolves to the latest version."
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -196,11 +201,13 @@ automation:
 review:
   status: self-assessed
   notes: >-
-    Mechanical verification on Lean 4.37.0 (macOS ARM64, 28 December 2026): clean
-    `lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep` exits 0 with 0 errors and 0
-    warnings, and `lake build TdHostChallenge` compiles the 10-stub specification separately;
-    `LEAN_NUM_THREADS=1 lake env leanchecker` exits 0 on TdHostSolution, TdHost, TdHostAudit, and
-    TdHostAxiomSweep; `TdHostAudit.lean` passes 43 `#guard_msgs` axiom checks and `TdHostAxiomSweep.lean`
+    Mechanical verification on Lean 4.37.0 (December 2026): clean
+    `lake build --wfail TdHost TdHostSolution TdHostAudit TdHostAxiomSweep TdV21CompensatedAndPalette TdV21Audit`
+    exits 0 with 0 errors and 0 warnings, and `lake build TdHostChallenge` compiles the 10-stub
+    specification separately; `LEAN_NUM_THREADS=1 lake env leanchecker` exits 0 on TdHostSolution,
+    TdHost, TdHostAudit, TdHostAxiomSweep, TdV21CompensatedAndPalette, and TdV21Audit;
+    `TdHostAudit.lean` passes 43 `#guard_msgs` axiom checks, `TdV21Audit.lean` passes 28 `#guard_msgs`
+    axiom checks (100% of public theorems in TdV21CompensatedAndPalette.lean), and `TdHostAxiomSweep.lean`
     sweeps 72,453 constants reached in total across TdHost, StsV4, and Mathlib (including all 3,688
     project constants), verifying dependence strictly on [propext, Classical.choice, Quot.sound]
     with zero sorryAx;

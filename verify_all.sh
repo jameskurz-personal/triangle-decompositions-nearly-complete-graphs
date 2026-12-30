@@ -6,10 +6,13 @@ usage() {
   cat <<'EOF'
 Usage: ./verify_all.sh [--python-only | --lean-only] [Lean options]
 
-Part 1  Deterministic Python consistency script (`scripts/verify_paper19.py`, 25,908 assertions).
-Part 2  The Lean 4.37.0 proof: `lean/verify_all.sh` (hygiene, strict `lake build --wfail`,
-        `leanchecker` kernel replay with LEAN_NUM_THREADS=1, strict axiom audit + full-project
-        `TdHostAxiomSweep`, and 10/10 `KernelComparator`).
+Part 1  Deterministic Python verification scripts:
+        - `scripts/verify_paper19.py` (25,908 baseline assertions)
+        - `scripts/verify_w5_sts1.py` (version 3.0 exact rational & 50-digit checks)
+Part 2  The Lean 4.37.0 proof of the version 2.0 foundation: `lean/verify_all.sh`
+        (hygiene, strict `lake build --wfail`, `leanchecker` kernel replay with
+        LEAN_NUM_THREADS=1, strict axiom audit + full-project `TdHostAxiomSweep`,
+        and 10/10 `KernelComparator`).
 
   --python-only   Run Part 1 only.
   --lean-only     Run Part 2 only.
@@ -64,7 +67,7 @@ PYTHON_RESULT="not run"
 LEAN_RESULT="not run"
 
 if [[ "$RUN_PYTHON" -eq 1 ]]; then
-  echo "=== Part 1: Python consistency checks"
+  echo "=== Part 1: Python consistency and exact-arithmetic checks"
   unset PYTHONOPTIMIZE
   OUT="$(mktemp -d)"
   trap 'rm -rf "$OUT"' EXIT
@@ -83,12 +86,19 @@ if [[ "$RUN_PYTHON" -eq 1 ]]; then
     cat "$OUT/verify_paper19.log"
     exit 1
   fi
-  PYTHON_RESULT="PASS (25,908 assertions, $((SECONDS / 60))m $((SECONDS % 60))s)"
+  if "$PYTHON" -I -W error "$DIR/scripts/verify_w5_sts1.py" >"$OUT/verify_w5_sts1.log" 2>&1; then
+    echo "  PASS: scripts/verify_w5_sts1.py"
+  else
+    echo "  FAIL: scripts/verify_w5_sts1.py"
+    cat "$OUT/verify_w5_sts1.log"
+    exit 1
+  fi
+  PYTHON_RESULT="PASS (baseline 25,908 assertions + v3.0 exact suite, $((SECONDS / 60))m $((SECONDS % 60))s)"
 fi
 
 if [[ "$RUN_LEAN" -eq 1 ]]; then
   echo
-  echo "=== Part 2: Lean 4.37.0 proof"
+  echo "=== Part 2: Lean 4.37.0 proof (version 2.0 foundation)"
   LEAN_START=$SECONDS
   "$LEAN_VERIFY" ${LEAN_ARGS[@]+"${LEAN_ARGS[@]}"} || {
     echo "LEAN VERIFICATION FAILED" >&2
